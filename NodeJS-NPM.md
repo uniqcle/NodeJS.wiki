@@ -23,6 +23,15 @@ npm i request --save  // работа с request на сторонние рес�
 npm i request-promise 
 ```
 
+### NVM
+
+```
+nvm list available   //список доступных версий node на серваке
+nvm list             //installed versions
+nvm install 14.17.0  // install node
+nvm use 14.17.0
+```
+
 <details>
 <summary> Работа с модулями </summary>
 
