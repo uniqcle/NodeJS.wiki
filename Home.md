@@ -1,6 +1,8 @@
 Welcome to the NodeJS wiki!
 
 ```js
+node -v
+npm -v
 npm install npm -g  //Установка, обновление npm
 npm search hook.io  // Поиск пакета
 npm view hook.io    // Просмотр информации о пакете
