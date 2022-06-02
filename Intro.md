@@ -20,3 +20,17 @@ npm install -g create-app-template
 //If installed globally, run:
 cat my-project or create-app-template my-project
 ```
+
+### Global variables
+
+– Объект для работы с консолью — ```console```
+
+– Глобальная область видимости — ```global```
+
+– Информация о текущем модуле — ```module```
+
+– Информация о текущем процессе — ```process```
+
+– Вспомогательные объекты: ```require```, ```__dirname```, ```__filename```, ```exports```
+
+– Прочее ```Buffer```
