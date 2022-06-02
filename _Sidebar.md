@@ -13,7 +13,3 @@
 
 
 </details>
-
- 
-
-Socket.IO
