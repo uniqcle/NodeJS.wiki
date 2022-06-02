@@ -12,5 +12,6 @@
 <summary> Apps </summary> 
 
   - [First Webserver](https://github.com/uniqcle/NodeJS/wiki/First-Webserver)
+  - [Weather App](https://github.com/uniqcle/NodeJS/wiki/Weather-App)
 
 </details>
