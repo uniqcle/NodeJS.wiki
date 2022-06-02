@@ -9,16 +9,8 @@
 
 <details> 
 
-<summary> Express </summary> 
+<summary> Apps </summary> 
 
-Обработка событий
-Работа в консоли
-Работа с http запросами
-Фреймворк Express
-Работа с базами данных
-Работа с сессиями и cookies
-Аутентификация и авторизация
-REST API
 
 </details>
 
