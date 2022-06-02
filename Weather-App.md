@@ -1,45 +1,3 @@
-<details>
-<summary> First Web Server </summary>
-
-```app.js```
-
-```js
-const http = require('http')
-const fs = require('fs')
-const port = 3000 //8080 и 8000
-
-const server = http.createServer(function(req, res){
-    res.writeHead(200, {'Content-Type':'text/html'})
-    
-    fs.readFile('index.html', function(error, data){
-        if(error){
-            res.writeHead(404)
-            res.write('Error: File Not Fount')
-        } else {
-            res.write(data)
-        }
-        res.end()
-    })
-    //res.write('Hello, world')
-    //res.end()
-}); 
-
-// listening server
-server.listen(port, function(error){
-    if(error){
-        console.log('Something went wront', error)
-    } else {
-        console.log('Server is listening port ' + port)
-    }
-})
-```
-
-</details>
-
-
-<details>
-<summary> Weather App</summary>
-
 ```index.js```
 ```js
  const express = require('express');
@@ -138,5 +96,3 @@ module.exports = async function(city = ''){
 </body>
 </html>
 ```
-
-</details>
