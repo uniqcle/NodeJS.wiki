@@ -1,6 +1,6 @@
 ## Node.js
 
-<details> 
+<details open> 
 <summary> Intro </summary> 
 
   - [Intro]()
