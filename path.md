@@ -38,3 +38,18 @@ URL {
 ```
 
 ### ```fs```
+
+```js
+const fs = require('fs')
+const path = require('path')
+
+//создание папок. Синхронно и ассинхронно
+fs.mkdirSync(path.resolve(__dirname, 'dir', 'dir2', 'dir3'), { recursive: true }) //создание вложен. файлов. Синхронно
+fs.mkdir(path.resolve(__dirname, 'dir'), (err) => {   // Ассинхронно
+    if (err) {
+        console.log(err)
+        return;
+    }
+    console.log('Папка создана')
+})
+```
