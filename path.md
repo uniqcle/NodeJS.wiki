@@ -1,4 +1,4 @@
-### ```path```
+## ```path```
 
 ```js
 const path = require('path');
@@ -13,7 +13,7 @@ path.basename(full)                        //second
 path.extname(full)                        //.js
 ```
 
-### ```URL```
+## ```URL```
 
 ```js
 const siteUrl = "http://localhost:8080/users?id=2345"
@@ -36,9 +36,9 @@ URL {
 }
 ```
 
-### ```fs```
+## ```fs```
 
-> Creating folders
+### Creating folders
 
 ```js
 const fs = require('fs')
