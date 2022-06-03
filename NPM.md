@@ -21,6 +21,20 @@ npm install -g create-app-template
 cat my-project or create-app-template my-project
 ```
 
+### start script
+```js
+//package.json
+...
+  "scripts": {
+    "start": "node ./lessons/process.js"
+  },
+...
+```
+```
+npm start
+```
+
+
 ## NPM/Packages
 ```js
 // Инициализация и запуск
