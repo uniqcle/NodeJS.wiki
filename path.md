@@ -96,7 +96,7 @@ fs.writeFile(path.resolve(__dirname, 'test.txt'), 'string to write', err => {
 ### using ```Promises```
 
 <details> 
-<summary>promises</summary>
+<summary>fsPromise</summary>
 
 ```js
 fsPromise.mkdir('/').then().catch()
