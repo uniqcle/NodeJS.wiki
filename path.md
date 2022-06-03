@@ -66,20 +66,28 @@ fs.writeFile(path.resolve(__dirname, 'test.txt'), 'string to write', err => {
     console.log('Файл записан')
 })
 
-//дозапись
+//finish writing
 fs.appendFile(path.resolve(__dirname, 'test.txt'), 'addition txt', err => {
     if (err) throw err;
     console.log('Файл записан')
 })
 
-//creating file and writing txt
+//creating file and finish writing txt. Callbacks!
 fs.writeFile(path.resolve(__dirname, 'test.txt'), 'string to write', err => {
     if (err) throw err;
 
-    //дозапись
     fs.appendFile(path.resolve(__dirname, 'test.txt'), 'addition txt', err => {
         if (err) throw err;
         console.log('Файл записан')
     })
 })
+```
+### Promises
+```js
+fsPromise.mkdir('/').then().catch()
+fsPromise.readFile('/').then().catch()
+fsPromise.writeFile('/').then().catch()
+fsPromise.appendFile('/').then().catch()
+fsPromise.rm('/').then().catch()
+fsPromise.rmdir('/').then().catch()
 ```
