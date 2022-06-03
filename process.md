@@ -35,3 +35,11 @@ console.log(process.env.NODE_ENV)
 ```
 
 ### Custom arguments
+
+```
+npm start sdf asdf
+```
+
+```js
+process.argv //отображение команд в массиве
+```
