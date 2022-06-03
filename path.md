@@ -95,6 +95,9 @@ fs.writeFile(path.resolve(__dirname, 'test.txt'), 'string to write', err => {
 
 ### using ```Promises```
 
+<details> 
+<summary>promises</summary>
+
 ```js
 fsPromise.mkdir('/').then().catch()
 fsPromise.readFile('/').then().catch()
@@ -103,6 +106,8 @@ fsPromise.appendFile('/').then().catch()
 fsPromise.rm('/').then().catch()
 fsPromise.rmdir('/').then().catch()
 ```
+
+</details>
 
 ```js
 //ассинхр. ф-я записи в txt-файл
