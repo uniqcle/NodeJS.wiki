@@ -38,11 +38,12 @@ URL {
 
 ### ```fs```
 
+> Creating folders
+
 ```js
 const fs = require('fs')
 const path = require('path')
 
-//Creating folders
 //Sync
 fs.mkdirSync(path.resolve(__dirname, 'dir', 'dir2', 'dir3'), { recursive: true }) //создание вложен. папок
 
@@ -54,25 +55,33 @@ fs.mkdir(path.resolve(__dirname, 'dir'), (err) => {   // Ассинхронно
     }
     console.log('Папка создана')
 })
+```
 
-//Delete folder
+> Delete folder
+
+```js
 fs.rmdir(path.resolve(__dirname, 'dir'), err => {
     if (err) throw err;
 })
 
-//creating file and writing txt
+> Creating file and writing txt
+
+```js
 fs.writeFile(path.resolve(__dirname, 'test.txt'), 'string to write', err => {
     if (err) throw err;
     console.log('Файл записан')
 })
 
-//finish writing
+//дозапись
 fs.appendFile(path.resolve(__dirname, 'test.txt'), 'addition txt', err => {
     if (err) throw err;
     console.log('Файл записан')
 })
+```
 
-//creating file and finish writing txt. Callbacks!
+> creating file and finish writing txt. Callbacks!
+
+```js
 fs.writeFile(path.resolve(__dirname, 'test.txt'), 'string to write', err => {
     if (err) throw err;
 
@@ -83,7 +92,7 @@ fs.writeFile(path.resolve(__dirname, 'test.txt'), 'string to write', err => {
 })
 ```
 
-> Promises
+> С использованием ```Promises```
 
 ```js
 fsPromise.mkdir('/').then().catch()
@@ -93,6 +102,7 @@ fsPromise.appendFile('/').then().catch()
 fsPromise.rm('/').then().catch()
 fsPromise.rmdir('/').then().catch()
 ```
+
 ```js
 //ассинхр. ф-я записи в txt-файл
 const writeFileAsync = async (path, data) => {
