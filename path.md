@@ -63,6 +63,7 @@ fs.mkdir(path.resolve(__dirname, 'dir'), (err) => {   // Ассинхронно
 fs.rmdir(path.resolve(__dirname, 'dir'), err => {
     if (err) throw err;
 })
+```
 
 > Creating file and writing txt
 
