@@ -57,7 +57,7 @@ fs.mkdir(path.resolve(__dirname, 'dir'), (err) => {   // Ассинхронно
 })
 ```
 
-> Delete folder
+### Delete folder
 
 ```js
 fs.rmdir(path.resolve(__dirname, 'dir'), err => {
@@ -65,7 +65,7 @@ fs.rmdir(path.resolve(__dirname, 'dir'), err => {
 })
 ```
 
-> Creating file and writing txt
+### Creating file and writing txt
 
 ```js
 fs.writeFile(path.resolve(__dirname, 'test.txt'), 'string to write', err => {
@@ -93,7 +93,7 @@ fs.writeFile(path.resolve(__dirname, 'test.txt'), 'string to write', err => {
 })
 ```
 
-> С использованием ```Promises```
+### С использованием ```Promises```
 
 ```js
 fsPromise.mkdir('/').then().catch()
