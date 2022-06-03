@@ -6,7 +6,7 @@ process.env //переменные окружения, по-умолч.
 process.env.PORT
 ```
 
-### Передача своих переменных
+### Custom env variables
 
 **Через скрипт start.** Нужен пакет ```cross-env```
 
