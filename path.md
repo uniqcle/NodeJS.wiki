@@ -16,7 +16,6 @@ path.extname(full)                        //.js
 ### ```URL```
 
 ```js
-//--------------------------------------------//
 const siteUrl = "http://localhost:8080/users?id=2345"
 const url = new URL(siteUrl)
 ```
