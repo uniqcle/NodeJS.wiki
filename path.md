@@ -93,3 +93,35 @@ fsPromise.appendFile('/').then().catch()
 fsPromise.rm('/').then().catch()
 fsPromise.rmdir('/').then().catch()
 ```
+```js
+//ассинхр. ф-я записи в txt-файл
+const writeFileAsync = async (path, data) => {
+    return new Promise((res, rej) => fs.writeFile(path, data, err => {
+        if (err) {
+            return rej(err.message)
+        }
+        res()
+    }))
+}
+
+//writeFileAsync();
+
+//ассинхр. ф-я дозаписи в txt-файл
+const appendFileAsync = async (path, data) => {
+    return new Promise((res, rej) => fs.appendFile(path, data, err => {
+        if (err) {
+            return rej(err.message)
+        }
+        res()
+    }));
+}
+
+//Создаем файл и дозаписываем
+const fullNameFile = path.resolve(__dirname, 'file.txt');
+
+writeFileAsync(fullNameFile, 'data...')
+    .then(() => appendFileAsync(fullNameFile, 'data1...'))
+    .then(() => appendFileAsync(fullNameFile, 'data2...'))
+    .then(() => appendFileAsync(fullNameFile, 'data3...'))
+    .catch(err => console.log(err))
+```
