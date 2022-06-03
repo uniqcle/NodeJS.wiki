@@ -59,4 +59,27 @@ fs.mkdir(path.resolve(__dirname, 'dir'), (err) => {   // Ассинхронно
 fs.rmdir(path.resolve(__dirname, 'dir'), err => {
     if (err) throw err;
 })
+
+//creating file and writing txt
+fs.writeFile(path.resolve(__dirname, 'test.txt'), 'string to write', err => {
+    if (err) throw err;
+    console.log('Файл записан')
+})
+
+//дозапись
+fs.appendFile(path.resolve(__dirname, 'test.txt'), 'addition txt', err => {
+    if (err) throw err;
+    console.log('Файл записан')
+})
+
+//creating file and writing txt
+fs.writeFile(path.resolve(__dirname, 'test.txt'), 'string to write', err => {
+    if (err) throw err;
+
+    //дозапись
+    fs.appendFile(path.resolve(__dirname, 'test.txt'), 'addition txt', err => {
+        if (err) throw err;
+        console.log('Файл записан')
+    })
+})
 ```
