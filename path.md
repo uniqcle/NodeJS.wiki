@@ -82,7 +82,9 @@ fs.writeFile(path.resolve(__dirname, 'test.txt'), 'string to write', err => {
     })
 })
 ```
-### Promises
+
+> Promises
+
 ```js
 fsPromise.mkdir('/').then().catch()
 fsPromise.readFile('/').then().catch()
