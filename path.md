@@ -132,6 +132,15 @@ const appendFileAsync = async (path, data) => {
     }));
 }
 
+const readFileAsync = async (path) => {
+    return new Promise((res, rej) => fs.readFile(path, { encoding: 'utf-8' }, (err, data) => {
+        if (err) {
+            return rej(err.message)
+        }
+        res(data)
+    }))
+}
+
 //Создаем файл и дозаписываем
 const fullNameFile = path.resolve(__dirname, 'file.txt');
 
@@ -139,5 +148,18 @@ writeFileAsync(fullNameFile, 'data...')
     .then(() => appendFileAsync(fullNameFile, 'data1...'))
     .then(() => appendFileAsync(fullNameFile, 'data2...'))
     .then(() => appendFileAsync(fullNameFile, 'data3...'))
+    .then(() => readFileAsync(fullNameFile))
+    .then(data => console.log(data))
     .catch(err => console.log(err))
+
+
+const removeFileAsync = async (path) => {
+    return new Promise((res, rej) => fs.rm(path, err => {
+        if (err) return rej(err.message)
+        resolve();
+    }))
+}
+
+removeFileAsync(fullNameFile)
+    .then(() => console.log('Файл был удален'))
 ```
