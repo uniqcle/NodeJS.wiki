@@ -60,6 +60,11 @@ fs.mkdir(path.resolve(__dirname, 'dir'), (err) => {   // Ассинхронно
 ### Delete folder
 
 ```js
+fs.rm(path.resolve(__dirname, 'dir'), { recursive: true }, err => {
+    if (err) throw err;
+})
+
+//deprecated
 fs.rmdir(path.resolve(__dirname, 'dir'), err => {
     if (err) throw err;
 })
