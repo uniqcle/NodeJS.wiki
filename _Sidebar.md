@@ -3,7 +3,7 @@
 
   - [intro](https://github.com/uniqcle/NodeJS/wiki/Intro)
   - [npm](https://github.com/uniqcle/NodeJS/wiki/NPM)
-  - [```process```](https://github.com/uniqcle/NodeJS/wiki/process), [```path/URL/fs```](https://github.com/uniqcle/NodeJS/wiki/path)
+  - [```process```](https://github.com/uniqcle/NodeJS/wiki/process), [```path/URL/fs```](https://github.com/uniqcle/NodeJS/wiki/path), [```os/cluster```](https://github.com/uniqcle/NodeJS/wiki/os.-cluster)
 </details>
 
 <details> 
