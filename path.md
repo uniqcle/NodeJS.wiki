@@ -115,56 +115,42 @@ fsPromise.rmdir('/').then().catch()
 </details>
 
 ```js
-//Создает файл и записывает
+const fs = require('fs')
+const path = require('path')
+const fileName = path.resolve(__dirname, 'fs.txt');
+
+//Создание и запись в файл
 const writeFileAsync = async (path, data) => {
     return new Promise((res, rej) => fs.writeFile(path, data, err => {
-        if (err) {
-            return rej(err.message)
-        }
-        res()
-    }))
-}
-
-//writeFileAsync();
-
-//ассинхр. ф-я дозаписи в txt-файл
-const appendFileAsync = async (path, data) => {
-    return new Promise((res, rej) => fs.appendFile(path, data, err => {
-        if (err) {
-            return rej(err.message)
-        }
-        res()
+        if (err) return rej(err.message)
+        res();
     }));
 }
-//Чтение файла
+//Дозапись
+const appendFileAsync = async (path, data) => {
+    return new Promise((res, rej) => fs.appendFile(path, data, e => {
+        if (e) return rej(e.message)
+        res();
+    }));
+}
+//Чтение
 const readFileAsync = async (path) => {
     return new Promise((res, rej) => fs.readFile(path, { encoding: 'utf-8' }, (err, data) => {
-        if (err) {
-            return rej(err.message)
-        }
+        if (err) return rej(err.message)
         res(data)
     }))
 }
-
-//Создаем файл и дозаписываем
-const fullNameFile = path.resolve(__dirname, 'file.txt');
-
-writeFileAsync(fullNameFile, 'data...')
-    .then(() => appendFileAsync(fullNameFile, 'data1...'))
-    .then(() => appendFileAsync(fullNameFile, 'data2...'))
-    .then(() => appendFileAsync(fullNameFile, 'data3...'))
-    .then(() => readFileAsync(fullNameFile))
-    .then(data => console.log(data))
-    .catch(err => console.log(err))
-
-//Удаление файла
-const removeFileAsync = async (path) => {
+//Удаление
+const deleteFileAsync = async (path) => {
     return new Promise((res, rej) => fs.rm(path, err => {
-        if (err) return rej(err.message)
-        resolve();
-    }))
+        if (err) throw err;
+        console.log('File is deleted...')
+    }));
 }
 
-removeFileAsync(fullNameFile)
-    .then(() => console.log('Файл был удален'))
+writeFileAsync(fileName, '234234')
+    .then(() => appendFileAsync(fileName, 'qweqweqw qweqweqwe asdfadsf'))
+    .then(() => readFileAsync(fileName))
+    .then(data => console.log(data))
+    .then(() => deleteFileAsync(fileName))
 ```
