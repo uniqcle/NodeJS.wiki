@@ -11,3 +11,13 @@
 – Вспомогательные объекты: ```require```, ```__dirname```, ```__filename```, ```exports```
 
 – Прочее ```Buffer```
+
+### Custom module
+
+> ```app.js```
+
+```js
+const server = require('./server')
+
+server.run(); 
+```
