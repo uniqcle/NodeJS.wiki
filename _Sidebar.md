@@ -5,7 +5,6 @@
   - [npm](https://github.com/uniqcle/NodeJS/wiki/NPM)
   - [```process```](https://github.com/uniqcle/NodeJS/wiki/process), [```path/URL/fs```](https://github.com/uniqcle/NodeJS/wiki/path), [```os/cluster```](https://github.com/uniqcle/NodeJS/wiki/os.-cluster)
   - [```EventEmitter```](https://github.com/uniqcle/NodeJS/wiki/EventEmitter)
-  - [Promises](https://github.com/uniqcle/NodeJS/wiki/Promises)
 
 <details> 
 
