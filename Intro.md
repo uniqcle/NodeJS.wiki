@@ -12,6 +12,14 @@
 
 – Прочее ```Buffer```
 
+```
+setTimeout(); 
+clearTimeout(); 
+
+setInterval(); 
+clearInterval(); 
+```
+
 ### Custom module
 
 > ```app.js```
