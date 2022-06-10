@@ -219,6 +219,7 @@ writeFileAsync(fileName, '234234')
     .then(data => console.log(data))
     .then(() => deleteFileAsync(fileName))
 ```
+## ```os```
 
 ```js
 const os = require('os')
