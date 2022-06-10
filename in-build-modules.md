@@ -2,6 +2,12 @@
 - [```path```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#path)
 - [```URL```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#url)
 - [```fs```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#fs)
+  * [```fs.mkdirSync/fs.mkdir``` creating folders]()
+  * [```fs.readdirSync/fs.readdir``` read Directory ]()
+  * []()
+  * []()
+  * []()
+  * []()
 - [```os```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#os)
 
 ## ```process```
@@ -92,7 +98,7 @@ URL {
 
 ## ```fs```
 
-### Creating folders
+### ```fs.mkdirSync/fs.mkdir``` creating folders
 
 ```js
 const fs = require('fs')
@@ -111,7 +117,7 @@ fs.mkdir(path.resolve(__dirname, 'dir'), (err) => {   // Ассинхронно
 })
 ```
 
-### Read Directory 
+### ```fs.readdirSync/fs.readdir``` read Directory 
 
 ```js
 const files = fs.readdirSync('./')
