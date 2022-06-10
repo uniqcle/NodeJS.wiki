@@ -1,3 +1,9 @@
+- [```process```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#process)
+- [```path```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#path)
+- [```URL```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#url)
+- [```fs```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#fs)
+- [```os```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#os)
+
 ## ```process```
 
 > ```process``` глобально доступный объект
