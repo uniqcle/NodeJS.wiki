@@ -21,6 +21,7 @@ emitter.once('message', callback)
 emitter.emit('message', 1, 2)
 emitter.emit('message', 3, 4)
 
+//Removing Listeners
 emitter.removeAllListeners();
 emitter.removeListener('message', callback)
 ```
