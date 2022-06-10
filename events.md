@@ -25,3 +25,6 @@ emitter.emit('message', 3, 4)
 emitter.removeAllListeners();
 emitter.removeListener('message', callback)
 ```
+
+### Extending EventEmitter
+
