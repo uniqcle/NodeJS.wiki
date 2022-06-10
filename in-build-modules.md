@@ -1,4 +1,4 @@
-### ```process```
+## ```process```
 
 > ```process``` глобально доступный объект
 
@@ -102,6 +102,17 @@ fs.mkdir(path.resolve(__dirname, 'dir'), (err) => {   // Ассинхронно
         return;
     }
     console.log('Папка создана')
+})
+```
+
+### Read Directory 
+
+```js
+const files = fs.readdirSync('./')
+
+fs.readdir('./', (err, filesInDir) => {
+    if (err) console.log('Error', err)
+    console.log(filesInDir);
 })
 ```
 
