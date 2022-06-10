@@ -2,11 +2,11 @@
 - [```path```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#path)
 - [```URL```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#url)
 - [```fs```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#fs)
-  * [```fs.mkdirSync/fs.mkdir```]()
-  * [```fs.readdirSync/fs.readdir```]()
-  * [```fs.rm```]()
-  * [```fs.writeFile/fs.appendFile```]()
-  * [using ```Promises```]()
+  * [```fs.mkdirSync/fs.mkdir```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#fsmkdirsyncfsmkdir-creating-folders)
+  * [```fs.readdirSync/fs.readdir```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#fsreaddirsyncfsreaddir-read-directory)
+  * [```fs.rm```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#fsrm-delete-folder)
+  * [```fs.writeFile/fs.appendFile```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#fswritefilefsappendfile-creating-file-and-writing-txt)
+  * [using ```Promises```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#using-promises)
 - [```os```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#os)
 
 ## ```process```
