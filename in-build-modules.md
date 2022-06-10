@@ -2,12 +2,11 @@
 - [```path```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#path)
 - [```URL```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#url)
 - [```fs```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#fs)
-  * [```fs.mkdirSync/fs.mkdir``` creating folders]()
-  * [```fs.readdirSync/fs.readdir``` read Directory ]()
-  * []()
-  * []()
-  * []()
-  * []()
+  * [```fs.mkdirSync/fs.mkdir```]()
+  * [```fs.readdirSync/fs.readdir```]()
+  * [```fs.rm```]()
+  * [```fs.writeFile/fs.appendFile```]()
+  * [using ```Promises```]()
 - [```os```](https://github.com/uniqcle/NodeJS/wiki/in-build-modules#os)
 
 ## ```process```
@@ -20,7 +19,7 @@ process.env //переменные окружения, по-умолч.
 process.env.PORT
 ```
 
-### Custom env variables
+### custom env variables
 
 **Через скрипт start.** Нужен пакет ```cross-env```
 
@@ -48,7 +47,7 @@ console.log(process.env.PORT) //получаем данные уже из .env
 console.log(process.env.NODE_ENV)
 ```
 
-### Custom arguments
+### custom arguments
 
 ```
 npm start sdf asdf
@@ -117,7 +116,7 @@ fs.mkdir(path.resolve(__dirname, 'dir'), (err) => {   // Ассинхронно
 })
 ```
 
-### ```fs.readdirSync/fs.readdir``` read Directory 
+### ```fs.readdirSync/fs.readdir``` read directory 
 
 ```js
 const files = fs.readdirSync('./')
@@ -128,7 +127,7 @@ fs.readdir('./', (err, filesInDir) => {
 })
 ```
 
-### Delete folder
+### ```fs.rm``` delete folder
 
 ```js
 fs.rm(path.resolve(__dirname, 'dir'), { recursive: true }, err => {
@@ -141,7 +140,7 @@ fs.rmdir(path.resolve(__dirname, 'dir'), err => {
 })
 ```
 
-### Creating file and writing txt
+### ```fs.writeFile/fs.appendFile``` creating file and writing txt
 
 ```js
 fs.writeFile(path.resolve(__dirname, 'test.txt'), 'string to write', err => {
