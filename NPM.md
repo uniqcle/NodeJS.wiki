@@ -1,5 +1,5 @@
 ```
-npm init                 //генерация package.json
+npm init                 //генерация package.json npm init --yes
 npm adduser              //добавить user. Лог и пасс
 npm publish              //публикация на npm
 npm search supermodule   //поиск 
