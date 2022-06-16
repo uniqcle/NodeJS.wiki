@@ -1,19 +1,20 @@
 ```
-npm init                  //генерация package.json npm init --yes
-npm adduser               //добавить user. Лог и пасс
+npm init                          //генерация package.json npm init --yes
+npm adduser                      //добавить user. Лог и пасс
 npm login 
-npm publish               //публикация на npm
-npm search supermodule    //поиск 
-npm i supermodule         //установка 
-npm up                    // обновление
-npm r supermodule         // удаление
-npm uninstall supermodule // удаление
-npm start                // запуск
-npm list                 //просмотр зависимостей 
+npm publish                     //публикация на npm
+npm version major/minor/patch  // апгрейд версии для публикации
+npm search supermodule         //поиск 
+npm i supermodule             //установка 
+npm up                        // обновление
+npm r supermodule             // удаление
+npm uninstall supermodule     // удаление
+npm start                     // запуск
+npm list                      //просмотр зависимостей 
 npm list --depth=0 
-npm outdated            //просмотр устаревших версий
-npm update              // обновление минорн. версии
-npm i jshint --save-dev //пакеты для разработки
+npm outdated                 //просмотр устаревших версий
+npm update                   // обновление минорн. версии
+npm i jshint --save-dev      //пакеты для разработки
 ```
 ```js
 //package.json
