@@ -16,6 +16,15 @@ npm start                // запуск
   },
 ...
 ```
+### Semantic Version
+
+```
+Break.Feature.BugFix
+"mongoose": "^6.3.8" // 6.x
+"mongoose": "~6.3.8" // 6.3.x
+```
+
+
 ```js
 //To create a project, using npx, run:
 npx create-app-template my-project
