@@ -7,6 +7,8 @@ npm i supermodule        //установка
 npm up                   // обновление
 npm r supermodule        // удаление
 npm start                // запуск
+npm list                 //просмотр зависимостей 
+npm list --depth=0 
 ```
 ```js
 //package.json
