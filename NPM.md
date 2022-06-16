@@ -9,6 +9,9 @@ npm r supermodule        // удаление
 npm start                // запуск
 npm list                 //просмотр зависимостей 
 npm list --depth=0 
+npm outdated            //просмотр устаревших версий
+npm update              // обновление минорн. версии
+npm i jshint --save-dev //пакеты для разработки
 ```
 ```js
 //package.json
