@@ -250,3 +250,11 @@ if (cluster.isMaster) { //если процесс главный
     }, 5000);
 }
 ``` 
+
+### ```util```, ```console```
+
+```js
+util.inspect(obj) //вывод объекта { a: 5, b: 6 }
+util.format("My %s %d %j", "string", 123, { test: "obj" }) //My string 123 {"test":"obj"}
+console.log("My %s %d %j", "string", 123, { test: "obj" }) //аналогично в консоли
+```
