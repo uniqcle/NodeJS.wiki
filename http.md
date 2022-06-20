@@ -23,14 +23,24 @@ console.log('listening on port 3000...')
 
 ```js
 let http = require('http')
+let url = require('url')
 
-let server = http.Server(); //eventEmitter
+let server = new http.Server((req, res) => {
+
+    console.log(req.headers)
+
+    let urlParsed = url.parse(req.url, true)
+
+    if (urlParsed.pathname == '/echo' && urlParsed.query.message) {
+        //res.writeHead(200, "OK", { 'Cache-control': 'no-cache' })
+        res.setHeader('Cache-control', 'no-cache');
+        res.end(urlParsed.query.message)
+    } else {
+        res.statusCode = 404;
+        res.end("Page not Found")
+    }
+
+})
 
 server.listen(1337, '127.0.0.1')
-
-let counter = 0;
-
-server.on('request', (req, res) => {
-    res.end('Hello, world' + ++counter)
-})
 ```
