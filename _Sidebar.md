@@ -10,6 +10,12 @@
 
 <details> 
 
+<summary> Advanced </summary> 
+
+  - [debug](https://github.com/uniqcle/NodeJS/wiki/debug)
+
+</details> 
+
 <summary> Apps </summary> 
 
   - [First Webserver](https://github.com/uniqcle/NodeJS/wiki/First-Webserver)
