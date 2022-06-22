@@ -9,8 +9,7 @@
   - [```events```](https://github.com/uniqcle/NodeJS/wiki/events)
   - [```http```](https://github.com/uniqcle/NodeJS/wiki/http)
 
-<details> 
-
+<details open> 
 <summary> Express </summary> 
 
   - [Building RESTful API's](https://github.com/uniqcle/NodeJS/wiki/Building-RESTful-API's)
