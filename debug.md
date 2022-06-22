@@ -87,3 +87,31 @@ log.info('info message')
 log.debug('debug message')
 log.error('error message')
 ```
+> ```winston```
+
+```js
+const winston = require('winston');
+const winstonDailyRotatingFile = require('winston-daily-rotate-file');
+
+const log = winston.createLogger({
+    format: winston.format.json(),
+    transports: [
+        new winston.transports.Console({
+            level: 'error'
+        }),
+        new winstonDailyRotatingFile({
+            filename: 'winston-%DATE%.log',
+            datePattern: 'YYYY-MM-DD-HH',
+            zippedArchive: true,
+            maxSize: '20m',
+            maxFiles: '14d',
+            level: 'debug'
+        })
+    ]
+})
+
+
+log.info('info message')
+log.debug('debug message')
+log.error('error message')
+```
