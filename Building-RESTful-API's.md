@@ -1,4 +1,4 @@
-> getting all
+> ```GET```
 ```js
 //request
 GET /api/customers
@@ -11,7 +11,7 @@ GET /api/customers
 ]
 ```
 
-> getting item
+> ```GET``` 
 
 ```js
 //request          
@@ -21,8 +21,31 @@ GET /api/customers/1
 {id: 1, name: ''}
 ```
 
-```       
-PUT /api/customers/1      // updating item
-DELETE /api/customers/1  //deleting
-POST /api/customers     //creating
+> ```PUT``` _updating item_
+
+```js
+//request       
+PUT /api/customers/1  
+{name: ''}   
+
+//response
+{id: 1, name: ''}
+```
+
+> ```DELETE``` 
+
+```js
+//request
+DELETE /api/customers/1
+```
+
+> ```POST``` _creating_
+
+```js
+//request   
+POST /api/customers
+{name: ''}
+
+//response
+{id: 1, name: ''}     
 ```
