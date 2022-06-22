@@ -11,9 +11,17 @@ GET /api/customers
 ]
 ```
 
+> getting item
+
+```js
+//request          
+GET /api/customers/1 
+
+//response
+{id: 1, name: ''}
 ```
-          
-GET /api/customers/1       // getting item
+
+```       
 PUT /api/customers/1      // updating item
 DELETE /api/customers/1  //deleting
 POST /api/customers     //creating
