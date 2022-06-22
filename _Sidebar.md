@@ -2,6 +2,7 @@
 <summary> Modules </summary> 
 
   - [intro](https://github.com/uniqcle/NodeJS/wiki/Intro)
+  - [debug](https://github.com/uniqcle/NodeJS/wiki/debug)
   - [custom module](https://github.com/uniqcle/NodeJS/wiki/Custom-module)
   - [npm](https://github.com/uniqcle/NodeJS/wiki/NPM)
   - [in-build modules](https://github.com/uniqcle/NodeJS/wiki/in-build-modules)
@@ -10,7 +11,7 @@
 
 <details> 
 
-<summary> Advanced </summary> 
+<summary> Express </summary> 
 
   - [debug](https://github.com/uniqcle/NodeJS/wiki/debug)
 
