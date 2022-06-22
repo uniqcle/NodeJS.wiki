@@ -13,7 +13,7 @@
 
 <summary> Express </summary> 
 
-  - [debug](https://github.com/uniqcle/NodeJS/wiki/debug)
+  - [Building RESTful API's](https://github.com/uniqcle/NodeJS/wiki/Building-RESTful-API's)
 
 </details> 
 
