@@ -1,3 +1,5 @@
+### Route Parameters
+
 > ```GET```
 ```js
 //request
@@ -48,4 +50,18 @@ POST /api/customers
 
 //response
 {id: 1, name: ''}     
+```
+
+### Route Parameters
+
+```js
+///api/posts/2022/7/
+app.get('/api/posts/:year/:month', (req, res) => {
+    res.send(req.params) //{"year":"2022","month":"7"}
+})
+
+///api/posts/2022/7?sortBy=name
+app.get('/api/posts/:year/:month', (req, res) => {
+    res.send(req.query) //{"sortBy":"name"}
+})
 ```
