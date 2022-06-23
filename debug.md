@@ -3,6 +3,9 @@
 ```
 npm i -g supervisor
 supervisor server.js
+
+npm i -g nodemon
+nodemon index.js
 ```
 
 ### ```debugger```
