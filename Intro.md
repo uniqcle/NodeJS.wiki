@@ -8,6 +8,16 @@
 
 – Информация о текущем процессе — ```process```
 
+```js
+const port = process.env.PORT || 3000;
+```
+
+> in Windows
+
+```
+set PORT=5000
+```
+
 – Вспомогательные объекты: ```require```, ```__dirname```, ```__filename```, ```exports```
 
 – Прочее ```Buffer```
