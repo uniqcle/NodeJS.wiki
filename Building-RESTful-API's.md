@@ -1,4 +1,4 @@
-- [RESTful]()
+- [RESTful](https://github.com/uniqcle/NodeJS/wiki/Building-RESTful-API's#restful)
 - [Route Parameters](https://github.com/uniqcle/NodeJS/wiki/Building-RESTful-API's#route-parameters)
 - [Input Validation](https://github.com/uniqcle/NodeJS/wiki/Building-RESTful-API's#input-validation)
 
