@@ -80,7 +80,7 @@ app.get('/api/courses/:id', (req, res) => {
 
 ```js
 const express = require('express')
-const Joi = require('joi')
+const Joi = require('joi') //"joi": "13.1"
 const app = express();
 
 app.use(express.json())
