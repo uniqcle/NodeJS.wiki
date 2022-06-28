@@ -1,6 +1,6 @@
 - [RESTful](https://github.com/uniqcle/NodeJS/wiki/Building-RESTful-API's#restful)
 - [Route Parameters](https://github.com/uniqcle/NodeJS/wiki/Building-RESTful-API's#route-parameters)
-- [Input Validation](https://github.com/uniqcle/NodeJS/wiki/Building-RESTful-API's#input-validation)
+- [Handling ```GET```, ```POST```, ```PUT```, ```DELETE``` requests](https://github.com/uniqcle/NodeJS/wiki/Building-RESTful-API's#input-validation)
 
 ### RESTful 
 
@@ -76,7 +76,7 @@ app.get('/api/courses/:id', (req, res) => {
 })
 ```
 
-### Input Validation
+### Handling ```GET```, ```POST```, ```PUT```, ```DELETE``` requests
 
 ```js
 const express = require('express')
@@ -99,7 +99,7 @@ app.get('/api/courses', (req, res) => {
     res.send(courses)
 })
 
-//GET 
+//POST 
 app.post('/api/courses', (req, res) => {
 
     const { error } = validateCourse(req.body)
@@ -121,7 +121,7 @@ app.post('/api/courses', (req, res) => {
 //GET BY ID
 app.get('/api/courses/:id', (req, res) => {
     const course = courses.find(c => c.id === parseInt(req.params.id))
-    if (!course) res.status(404).send('The course is not found')
+    if (!course) return res.status(404).send('The course is not found')
     res.send(course)
 })
 
@@ -130,7 +130,12 @@ app.put('/api/courses/:id', (req, res) => {
     //look up the course
     // if not existing, return 404
     const course = courses.find(c => c.id === parseInt(req.params.id))
-    if (!course) res.status(404).send('The course is not found')
+    if (!course) {
+        res.status(404).send('The course is not found')
+        return;
+    }
+    // or 
+    // if (!course) return res.status(404).send('The course is not found')
 
     //validate
     //if invalid, return 400 - bad request
@@ -138,13 +143,27 @@ app.put('/api/courses/:id', (req, res) => {
 
     if (error) {
         //400 bad request
-        res.status(400).send(result.error.details[0].message)
-        return;
+        return res.status(400).send(result.error.details[0].message)
     }
 
     //update course
     course.name = req.body.name;
     //return the updated course
+    res.send(course)
+})
+
+//DELETE
+app.delete('/api/courses/:id', (req, res) => {
+    //look up the course
+    //not existing, return 404
+    const course = courses.find(c => c.id === parseInt(req.params.id))
+    if (!course) return res.status(404).send('The course is not found')
+
+    //delete
+    const index = courses.indexOf(course)
+    courses.splice(index, 1)
+
+    //return the same course
     res.send(course)
 })
 
