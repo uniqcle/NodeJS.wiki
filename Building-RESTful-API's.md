@@ -1,6 +1,6 @@
 - [RESTful](https://github.com/uniqcle/NodeJS/wiki/Building-RESTful-API's#restful)
 - [Route Parameters](https://github.com/uniqcle/NodeJS/wiki/Building-RESTful-API's#route-parameters)
-- [Handling ```GET```, ```POST```, ```PUT```, ```DELETE``` requests](https://github.com/uniqcle/NodeJS/wiki/Building-RESTful-API's#input-validation)
+- [Handling ```GET```, ```POST```, ```PUT```, ```DELETE``` requests](https://github.com/uniqcle/NodeJS/wiki/Building-RESTful-API's#handling-get-post-put-delete-requests)
 
 ### RESTful 
 
