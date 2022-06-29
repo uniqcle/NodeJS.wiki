@@ -41,37 +41,45 @@ module.exports = loggingMiddleware;
 ### Middleware Will Execute In Order
 ```js
 const express = require('express')
-const app = express()
+const app = express();
+const loggingMiddleware = require('./custom/loggingMiddleware')
 
-app.use(middlewareThree)
-app.use(middlewareOne)
+////////////////////////////////////////////////
+//1 вар. Глобально для всех маршрутов. Вызов до
+////////////////////////////////////////////////
+app.use(loggingMiddleware)
 
-app.get('/', middlewareTwo, middlewareFour, (req, res) => {
-  console.log('Inside Home Page')
-  res.send('Home Page')
+app.get('/', (req, res) => {
+    res.send('Home page')
 })
 
-function middlewareOne(req, res, next) {
-  console.log('Middleware One')
-  next()
-}
+////////////////////////////////////////////////
+//2 вар. В качестве параметра для одного маршрута. Во время
+////////////////////////////////////////////////
+app.get('/users', authorizeUsersAccess, (req, res) => {
+    res.send('Users page')
 
-function middlewareTwo(req, res, next) {
-  console.log('Middleware Two')
-  next()
-}
+})
 
-function middlewareThree(req, res, next) {
-  console.log('Middleware Three')
-  next()
-}
+function authorizeUsersAccess(req, res, next) {
+    if (req.query.admin === 'true') {
+        next()
+    }
 
-function middlewareFour(req, res, next) {
-  console.log('Middleware Four')
-  next()
+    res.send('ERROR: You must be an admin')
+    next()
 }
+////////////////////////////////////////////////
+//3 вар. В конце обработки маршрута. После
+////////////////////////////////////////////////
+app.get('/info', (req, res, next) => {
+    res.send('info page get')
+    next()
+})
 
-app.listen(3000, () => console.log('Server Started'))
+app.use(loggingMiddleware)
+
+app.listen(3000, () => console.log('server is running...'))
 ```
 ```
 Middleware Three
