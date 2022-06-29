@@ -42,12 +42,17 @@ module.exports = loggingMiddleware;
 ```js
 const express = require('express')
 const app = express();
-const loggingMiddleware = require('./custom/loggingMiddleware')
+const log = require('./custom/loggingMiddleware')
+
+const logInfo = (req, res, next) => {
+    console.log('info logging...')
+    next()
+}
 
 ////////////////////////////////////////////////
 //1 вар. Глобально для всех маршрутов. Вызов до
 ////////////////////////////////////////////////
-app.use(loggingMiddleware)
+app.use(log)
 
 app.get('/', (req, res) => {
     res.send('Home page')
@@ -56,12 +61,11 @@ app.get('/', (req, res) => {
 ////////////////////////////////////////////////
 //2 вар. В качестве параметра для одного маршрута. Во время
 ////////////////////////////////////////////////
-app.get('/users', authorizeUsersAccess, (req, res) => {
+app.get('/users', auth, (req, res) => {
     res.send('Users page')
-
 })
 
-function authorizeUsersAccess(req, res, next) {
+function auth(req, res, next) {
     if (req.query.admin === 'true') {
         next()
     }
@@ -77,7 +81,7 @@ app.get('/info', (req, res, next) => {
     next()
 })
 
-app.use(loggingMiddleware)
+app.use(logInfo)
 
 app.listen(3000, () => console.log('server is running...'))
 ```
