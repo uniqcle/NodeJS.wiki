@@ -1,3 +1,5 @@
+
+
 ```js
 const express = require('express')
 const app = express();
@@ -25,4 +27,49 @@ function authorizeUsersAccess(req, res, next) {
 }
 
 app.listen(3000, () => console.log('server is running...'))
+```
+> ```custom/loggingMiddleware.js```
+```js
+const loggingMiddleware = (req, res, next) => {
+    console.log(`${new Date().toISOString()}: ${req.originalUrl}`)
+    next();
+}
+
+module.exports = loggingMiddleware; 
+```
+
+### Middleware Will Execute In Order
+```js
+const express = require('express')
+const app = express()
+
+app.use(middlewareThree)
+app.use(middlewareOne)
+
+app.get('/', middlewareTwo, middlewareFour, (req, res) => {
+  console.log('Inside Home Page')
+  res.send('Home Page')
+})
+
+function middlewareOne(req, res, next) {
+  console.log('Middleware One')
+  next()
+}
+
+function middlewareTwo(req, res, next) {
+  console.log('Middleware Two')
+  next()
+}
+
+function middlewareThree(req, res, next) {
+  console.log('Middleware Three')
+  next()
+}
+
+function middlewareFour(req, res, next) {
+  console.log('Middleware Four')
+  next()
+}
+
+app.listen(3000, () => console.log('Server Started'))
 ```
