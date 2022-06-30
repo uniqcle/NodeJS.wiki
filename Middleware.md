@@ -91,3 +91,11 @@ Middleware One
 Middleware Two
 Middleware Four
 ```
+
+### Built-in Middleware
+
+```js
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
+app.use(express.static('public'))
+```
