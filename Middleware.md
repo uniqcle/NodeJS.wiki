@@ -1,4 +1,7 @@
-Third-party Middleware
+ * [Custom Middleware]()
+ * [Middleware in Order]()
+ * [Built-in Middleware]()
+ * [Third-party Middleware]()
 
 ### Custom Middleware
 
@@ -40,7 +43,7 @@ const loggingMiddleware = (req, res, next) => {
 module.exports = loggingMiddleware; 
 ```
 
-### Middleware Will Execute In Order
+### Middleware in Order
 ```js
 const express = require('express')
 const app = express();
@@ -99,7 +102,12 @@ Middleware Four
 ```js
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
-app.use(express.static('public'))
+app.use(express.static('public'))                 //static files
 ```
 
 ### Third-party Middleware
+
+```js
+app.use(helmet())             //security
+app.use(morgan())             //logging
+```
