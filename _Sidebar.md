@@ -8,6 +8,7 @@
   - [in-build modules](https://github.com/uniqcle/NodeJS/wiki/in-build-modules)
   - [```events```](https://github.com/uniqcle/NodeJS/wiki/events)
   - [```http```](https://github.com/uniqcle/NodeJS/wiki/http)
+  - [```files, dirs```](https://github.com/uniqcle/NodeJS/wiki/Files,-Dir)
 
 <details open> 
 <summary> Express </summary> 
