@@ -1,14 +1,12 @@
 <details open> 
 <summary> Modules </summary> 
 
-  - [intro](https://github.com/uniqcle/NodeJS/wiki/Intro)
-  - [debug](https://github.com/uniqcle/NodeJS/wiki/debug)
-  - [custom module](https://github.com/uniqcle/NodeJS/wiki/Custom-module)
-  - [npm](https://github.com/uniqcle/NodeJS/wiki/NPM)
-  - [in-build modules](https://github.com/uniqcle/NodeJS/wiki/in-build-modules)
+  - [intro](https://github.com/uniqcle/NodeJS/wiki/Intro), [debug](https://github.com/uniqcle/NodeJS/wiki/debug)
+  - [```files, dirs```](https://github.com/uniqcle/NodeJS/wiki/Files,-Dir)
+  - [npm](https://github.com/uniqcle/NodeJS/wiki/NPM), [custom module](https://github.com/uniqcle/NodeJS/wiki/Custom-module), [in-build modules](https://github.com/uniqcle/NodeJS/wiki/in-build-modules)
   - [```events```](https://github.com/uniqcle/NodeJS/wiki/events)
   - [```http```](https://github.com/uniqcle/NodeJS/wiki/http)
-  - [```files, dirs```](https://github.com/uniqcle/NodeJS/wiki/Files,-Dir)
+
 
 <details open> 
 <summary> Express </summary> 
