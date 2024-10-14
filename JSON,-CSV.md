@@ -1,3 +1,5 @@
+### ```JSON```
+
 ```js
 const student = require("./one.json"); 
 const csv = require('csv-parser'); 
@@ -16,8 +18,11 @@ fs.writeFile('./one.json', JSON.stringify(man), err => {
 
 // Read Json file. Достаточно подключить через require
 console.log(student); 
+```
 
+### ```CSV```
 
+```js
 // Read CSV file.  install csv-parser
 const results = [];
 
