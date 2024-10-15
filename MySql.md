@@ -72,3 +72,29 @@ conn.query(query, (err, result, fields) => {
 // }); 
 ```
 
+```js
+module.exports = {
+  host: "127.0.0.1",
+  user: "root",
+  database: "node",
+  password: "1234",
+  port: "3307",
+};
+```
+
+```js
+const mysql = require('mysql2/promise'); 
+const config = require('./config.js'); 
+
+async function main() {
+	const conn = await mysql.createConnection(config); 
+	const [rows, fields] = await conn.execute('SELECT * FROM user'); 
+	//console.log(rows);
+
+	await conn.execute(`UPDATE user set name="Alex" WHERE ID=1`); 
+	conn.end; 
+	return rows; 
+}
+
+main(); 
+```
