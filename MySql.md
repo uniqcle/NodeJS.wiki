@@ -30,7 +30,7 @@ services:
 </details>
 
 ```js
-// npm install mysql
+// npm install mysql2
 const mysql = require("mysql2");
 
 //конфигурация пакета
