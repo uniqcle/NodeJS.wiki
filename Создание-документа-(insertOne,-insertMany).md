@@ -1,0 +1,1 @@
+Создание документа (insertOne, insertMany)
