@@ -20,7 +20,7 @@
 <summary> Mongo </summary> 
 
   - [Подключение. Создание БД Mongo](https://github.com/uniqcle/NodeJS/wiki/Подключение.-Создание-БД-Mongo)
-  - [Создание (```insertOne```, ```insertMany```)]()
+  - [Создание (```insertOne```, ```insertMany```)](https://github.com/uniqcle/NodeJS/wiki/Создание-документа-(insertOne,-insertMany))
   - [Чтение (```find```, ```findOne```)](https://github.com/uniqcle/NodeJS/wiki/Чтение-документов-(find,-findOne))
 
 </details> 
