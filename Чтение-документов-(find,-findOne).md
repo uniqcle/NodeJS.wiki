@@ -171,3 +171,58 @@ db.users.find(
 ).sort({ "moderationStats.approved": -1 })
 ```
 
+### Поиск по датам (последние 7 дней)
+
+```js
+const sevenDaysAgo = new Date();
+sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+
+db.users.find({
+  lastLogin: { $gte: sevenDaysAgo }
+})
+```
+
+### Пример в Node.js (драйвер 6.x)
+
+```js
+const { MongoClient } = require('mongodb');
+const client = new MongoClient('mongodb://localhost:27017');
+
+async function getUsers() {
+  await client.connect();
+  const db = client.db('shop_db');
+  
+  // Найти активных пользователей из России
+  const users = await db.collection('users')
+    .find(
+      { status: 'active', country: 'Россия' },
+      { 
+        projection: { 
+          firstName: 1, 
+          lastName: 1, 
+          email: 1,
+          _id: 0 
+        },
+        sort: { registeredAt: -1 },
+        limit: 10
+      }
+    )
+    .toArray();
+  
+  console.log(`Найдено ${users.length} пользователей:`);
+  users.forEach(u => console.log(`${u.firstName} ${u.lastName} - ${u.email}`));
+  
+  await client.close();
+}
+```
+
+
+Чек-лист для эффективного поиска
+✅ Всегда проверяйте результат через .explain("executionStats") для анализа скорости
+✅ Используйте проекцию, чтобы не тянуть лишние данные
+✅ Для пагинации — только с .sort()
+✅ Для сложных условий — применяйте $expr или агрегацию
+✅ Для текстового поиска — создайте текстовый индекс:
+db.users.createIndex({ firstName: "text", lastName: "text" })
+Запрос: db.users.find({ $text: { $search: "Анна" } })
+
