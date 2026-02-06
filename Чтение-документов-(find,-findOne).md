@@ -39,6 +39,9 @@ db.users.find({ role: "admin" })
 
 // Подтверждённые пользователи (булево)
 db.users.find({ verified: true })
+
+// пользователей, у которых присутствует поле email
+db.users.find({email: {$exists: true}}) 
 ```
 
 ### Диапазоны и сравнения
@@ -46,6 +49,11 @@ db.users.find({ verified: true })
 ```js
 // Возраст от 25 до 35 лет
 db.users.find({ age: { $gte: 25, $lte: 35 } })
+
+db.users.find({age: {$lt: 31}}) // с возрастом меньше 30 лет
+
+// users, у которых значение поля age может быть одним из переданных значений 19, 25, 29:
+db.users.find({age: {$in: [19, 25, 29]}})   
 
 // Баланс больше 5000
 db.users.find({ balance: { $gt: NumberDecimal("5000") } })
@@ -120,6 +128,9 @@ db.users.find({
 
 // Возраст НЕ в диапазоне 20-30
 db.users.find({ age: { $not: { $gte: 20, $lte: 30 } } })
+
+db.users.find({ $and: [{ age: {$gt: 20} }, { email: {$exists: false} }] })
+db.users.find({ $or: [{ age: {$gt: 20} }, { email: {$exists: false} }] })
 ```
 
 ### Проекция полей (выборка только нужного)
@@ -169,6 +180,10 @@ db.users.find(
   { role: "moderator" },
   { firstName: 1, "moderationStats.approved": 1 }
 ).sort({ "moderationStats.approved": -1 })
+
+db.users.find().sort({age: 1}) // Получить пользователей отсортированных по полю age
+db.users.find().sort({age: -1}) // Если необходимо сортировать по убыванию
+
 ```
 
 ### Поиск по датам (последние 7 дней)
