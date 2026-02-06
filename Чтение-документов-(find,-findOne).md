@@ -9,6 +9,9 @@ db.users.find()
 
 // Только 3 первых документа
 db.users.find().limit(3)
+
+// Для получения количества документов в коллекции
+db.users.countDocuments({ age: { $gt: 30 } })  
 ```
 
 ### ```findOne()``` 
