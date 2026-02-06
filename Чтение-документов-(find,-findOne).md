@@ -70,3 +70,104 @@ db.users.find({ "address.postalCode": "125009" })
 ```
 
 ### Поиск по массивам
+
+```js
+// Интересуется "путешествиями"
+db.users.find({ interests: "путешествия" })
+
+// Все интересы строго ["фотография", "путешествия", "кулинария"]
+db.users.find({ interests: ["фотография", "путешествия", "кулинария"] })
+
+// Любой из указанных интересов
+db.users.find({ interests: { $in: ["гейминг", "киберспорт"] } })
+
+// Все указанные интересы (порядок не важен)
+db.users.find({ interests: { $all: ["программирование", "велосипед"] } })
+```
+
+### Регулярные выражения (регистронезависимый поиск)
+
+```js
+// Email содержит "petrova" (без учёта регистра)
+db.users.find({ email: { $regex: /petrova/i } })
+
+// Имя начинается на "А" (кириллица!)
+db.users.find({ firstName: { $regex: /^А/i } })
+
+// Телефон с кодом 999
+db.users.find({ phone: /999/ })
+```
+
+### Логические операторы
+
+```js
+// Активные пользователи из России ИЛИ Казахстана
+db.users.find({
+  status: "active",
+  $or: [
+    { country: "Россия" },
+    { country: "Казахстан" }
+  ]
+})
+
+// Не забаненные и не удалённые
+db.users.find({
+  $nor: [
+    { status: "banned" },
+    { status: "deleted" }
+  ]
+})
+
+// Возраст НЕ в диапазоне 20-30
+db.users.find({ age: { $not: { $gte: 20, $lte: 30 } } })
+```
+
+### Проекция полей (выборка только нужного)
+
+Правила проекции:
+1 = включить поле, 0 = исключить
+Нельзя смешивать 1 и 0 (кроме _id)
+
+```js
+// Только имя, email и статус (скрыть _id)
+db.users.find(
+  { status: "active" },
+  { firstName: 1, lastName: 1, email: 1, _id: 0 }
+)
+
+// Все поля КРОМЕ чувствительных (пароль, баланс)
+db.users.find(
+  {},
+  { balance: 0, "address.postalCode": 0 }
+)
+
+// Только пользователи с полем "premiumExpires"
+db.users.find(
+  { premiumExpires: { $exists: true } },
+  { firstName: 1, email: 1, premiumExpires: 1 }
+)
+```
+
+### Сортировка, лимит, пропуск
+
+****Важно:****
+```.sort()``` должен идти до ```.limit()``` для оптимизации
+Для пагинации всегда используйте ```.sort()``` + ```.skip()``` + ```.limit()```
+
+```js
+// Топ-5 самых богатых пользователей
+db.users.find(
+  { status: "active" },
+  { firstName: 1, lastName: 1, balance: 1, _id: 0 }
+).sort({ balance: -1 }).limit(5)
+
+// Страница 2 (по 10 записей на страницу)
+db.users.find().sort({ registeredAt: -1 }).skip(10).limit(10)
+
+// Модераторы, отсортированные по количеству одобренных
+db.users.find(
+  { role: "moderator" },
+  { firstName: 1, "moderationStats.approved": 1 }
+).sort({ "moderationStats.approved": -1 })
+```
+
