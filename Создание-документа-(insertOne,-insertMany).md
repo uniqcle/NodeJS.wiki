@@ -30,6 +30,11 @@ db.products.insertOne({
   acknowledged: true,
   insertedId: ObjectId("67a1b2c3d4e5f6a7b8c9d0e1")
 }
+
+const res = db.orders.insertOne(order);
+if (!res.acknowledged) {
+  throw new Error("Запись не подтверждена сервером!");
+}
 ```
 
 ### ```insertMany``` — массовая вставка
