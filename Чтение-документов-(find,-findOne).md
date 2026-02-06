@@ -25,3 +25,19 @@ db.users.findOne({ email: "anna.petrova@example.com" })
 
 ### Поиск по условиям
 
+### Равенство и простые фильтры
+
+```js
+// Все активные пользователи
+db.users.find({ status: "active" })
+
+// Пользователи из России
+db.users.find({ country: "Россия" })
+
+// Администраторы
+db.users.find({ role: "admin" })
+
+// Подтверждённые пользователи (булево)
+db.users.find({ verified: true })
+```
+
