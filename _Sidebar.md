@@ -24,6 +24,7 @@
   - [Чтение (```find```, ```findOne```)](https://github.com/uniqcle/NodeJS/wiki/Чтение-документов-(find,-findOne))
   - [Обновление (```updateOne```, ```updateMany```)](https://github.com/uniqcle/NodeJS/wiki/Обновление-документов-(updateOne,-updateMany))
   - [Удаление (```deleteOne```, ```deleteMany```)](https://github.com/uniqcle/NodeJS/wiki/Удаление-документов-(deleteOne,-deleteMany))
+  - [Индексы](https://github.com/uniqcle/NodeJS/wiki/Индексы-Mongo)
 
 </details> 
 
