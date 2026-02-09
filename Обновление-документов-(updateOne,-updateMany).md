@@ -24,3 +24,30 @@ db.users.updateOne(
 ```$min / $max``` | Обновить, если новое значение меньше/больше | ```{ $max: { highestBalance: 5000 } }```
 
  
+Обновить статус и дату последнего входа
+
+```js
+db.users.updateOne(
+  { email: "anna.petrova@example.com" },
+  {
+    $set: {
+      status: "inactive",
+      lastLogin: ISODate("2026-02-06T10:00:00Z")
+    }
+  }
+)
+// Результат: { acknowledged: true, matchedCount: 1, modifiedCount: 1 }
+```
+
+Увеличить баланс на 500 и добавить интерес
+
+```js
+db.users.updateOne(
+  { email: "m.sokolov88@example.com" },
+  {
+    $inc: { balance: NumberDecimal("500") },
+    $push: { interests: "инвестиции" },
+    $currentDate: { updatedAt: true }
+  }
+)
+```
