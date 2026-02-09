@@ -73,3 +73,25 @@ app> db.users.getIndexes()
   }
 ]
 ```
+
+Создавайте индексы один раз при развёртывании приложения или миграции схемы:
+
+```js
+// Пример скрипта миграции (Node.js)
+async function createIndexes() {
+  await db.collection('users').createIndex({ email: 1 }, { unique: true });
+  await db.collection('users').createIndex({ status: 1, country: 1 });
+  console.log('✅ Индексы созданы');
+}
+```
+
+Никогда не создавайте индекс в цикле — это критическая ошибка:
+
+```js
+// ❌ АБСОЛЮТНО НЕЛЬЗЯ!
+users.forEach(user => {
+  db.users.createIndex({ email: 1 }); // ← Создаст 1000 одинаковых индексов!
+  db.users.insertOne(user);
+});
+```
+
