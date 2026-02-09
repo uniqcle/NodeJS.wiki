@@ -51,3 +51,83 @@ db.users.updateOne(
   }
 )
 ```
+
+Обновить всех пользователей из Казахстана (валюта → тенге)
+
+```js
+db.users.updateMany(
+  { country: "Казахстан" },
+  {
+    $set: { currency: "KZT" },
+    $mul: { balance: 500 } // условно: конвертация в тенге
+  }
+)
+// Результат: { matchedCount: 2, modifiedCount: 2 }
+```
+
+Добавить премиум-статус пользователям с балансом > 5000
+
+```js
+db.users.updateMany(
+  { 
+    balance: { $gt: NumberDecimal("5000") },
+    role: { $ne: "admin" }
+  },
+  {
+    $set: { 
+      role: "premium",
+      premiumExpires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000) // +1 год
+    },
+    $addToSet: { interests: "премиум-контент" }
+  }
+)
+```
+
+Удалить поле bannedReason у всех разбаненных
+
+```js
+db.users.updateMany(
+  { status: { $ne: "banned" } },
+  { $unset: { bannedReason: "" } }
+)
+```
+
+Заменить ВЕСЬ документ (осторожно!)
+
+```js
+db.users.replaceOne(
+  { email: "test@example.com" },
+  {
+    _id: ObjectId("..."), // ← _id должен совпадать или быть новым
+    firstName: "Новый",
+    lastName: "Пользователь",
+    email: "new@example.com",
+    status: "active",
+    registeredAt: new Date()
+    // ⚠️ Все остальные поля УДАЛЯТСЯ!
+  }
+)
+```
+
+Опция ```upsert: true``` — вставить, если не найден
+
+💡 ```upsert``` + ```$setOnInsert``` — идеальный паттерн для "создать или обновить".
+
+```js
+// Если пользователь не существует — создаст новый документ
+db.users.updateOne(
+  { email: "newuser@example.com" },
+  {
+    $setOnInsert: { // ← применяется ТОЛЬКО при вставке
+      registeredAt: new Date(),
+      status: "active",
+      role: "user"
+    },
+    $set: { // ← применяется всегда
+      lastLogin: new Date(),
+      verified: true
+    }
+  },
+  { upsert: true }
+)
+```
