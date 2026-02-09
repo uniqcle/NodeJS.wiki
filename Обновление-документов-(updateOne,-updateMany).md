@@ -131,3 +131,37 @@ db.users.updateOne(
   { upsert: true }
 )
 ```
+
+Пример в Node.js (драйвер 6.x)
+
+```js
+const { MongoClient, ObjectId, Decimal128 } = require('mongodb');
+
+async function updateUserData() {
+  const client = new MongoClient('mongodb://localhost:27017');
+  await client.connect();
+  const users = client.db('shop_db').collection('users');
+
+  // Начислить 10% к балансу активным пользователям из России
+  const result = await users.updateMany(
+    { 
+      status: 'active', 
+      country: 'Россия',
+      balance: { $exists: true }
+    },
+    [
+      { 
+        $set: { 
+          balance: { 
+            $multiply: [ "$balance", Decimal128.fromString("1.1") ] 
+          },
+          updatedAt: new Date()
+        } 
+      }
+    ] // ← Использование агрегационного пайплайна для обновления (MongoDB 4.2+)
+  );
+
+  console.log(`✅ Обновлено ${result.modifiedCount} пользователей`);
+  await client.close();
+}
+```
