@@ -22,6 +22,7 @@
   - [Подключение. БД, Коллекции](https://github.com/uniqcle/NodeJS/wiki/Подключение.-БД,-Коллекции)
   - [Создание (```insertOne```, ```insertMany```)](https://github.com/uniqcle/NodeJS/wiki/Создание-документа-(insertOne,-insertMany))
   - [Чтение (```find```, ```findOne```)](https://github.com/uniqcle/NodeJS/wiki/Чтение-документов-(find,-findOne))
+  - [Обновление (```updateOne```, ```updateMany```)](https://github.com/uniqcle/NodeJS/wiki/Обновление-документов-(updateOne,-updateMany))
 
 </details> 
 
