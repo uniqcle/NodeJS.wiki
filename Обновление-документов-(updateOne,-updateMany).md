@@ -165,3 +165,21 @@ async function updateUserData() {
   await client.close();
 }
 ```
+
+Диагностика результата
+
+```js
+const res = db.users.updateOne(
+  { email: "nonexistent@example.com" },
+  { $set: { status: "test" } }
+);
+
+// Анализ ответа:
+if (res.matchedCount === 0) {
+  print("⚠️ Документ не найден!");
+} else if (res.modifiedCount === 0) {
+  print("ℹ️ Документ найден, но изменения не требовались");
+} else {
+  print(`✅ Успешно обновлено: ${res.modifiedCount}`);
+}
+```
