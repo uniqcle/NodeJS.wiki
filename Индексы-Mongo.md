@@ -59,6 +59,7 @@ db.users.find({balance: {$gt: 1000}}).explain("executionStats") // время в
 
 ### TTL индексы Time to Live
 
+```js
 app> db.users.createIndex({createdAt: 1}, {expireAfterSeconds: 300})
 createdAt_1
 app> db.users.getIndexes()
@@ -71,4 +72,4 @@ app> db.users.getIndexes()
     expireAfterSeconds: 300
   }
 ]
-
+```
