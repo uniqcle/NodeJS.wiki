@@ -25,6 +25,52 @@ db.collection.aggregate([
 ])
 ```
 
+Пример комплексного конвейера
+
+```js
+db.orders.aggregate([
+  // 1. Фильтрация за последний месяц
+  { $match: { 
+      createdAt: { 
+        $gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) 
+      } 
+  }},
+  
+  // 2. Группировка по пользователю
+  { $group: {
+      _id: "$userId",
+      totalSpent: { $sum: "$amount" },
+      orderCount: { $sum: 1 },
+      lastOrder: { $max: "$createdAt" }
+  }},
+  
+  // 3. Трансформация результата
+  { $project: {
+      _id: 0,
+      userId: "$_id",
+      totalSpent: 1,
+      avgOrder: { $divide: ["$totalSpent", "$orderCount"] },
+      status: {
+        $cond: [
+          { $gte: ["$totalSpent", 10000] },
+          "VIP",
+          { $cond: [{ $gte: ["$totalSpent", 1000] }, "Regular", "New"] }
+        ]
+      },
+      lastOrderDate: { 
+        $dateToString: { 
+          format: "%Y-%m-%d", 
+          date: "$lastOrder" 
+        } 
+      }
+  }},
+  
+  // 4. Сортировка по потраченной сумме
+  { $sort: { totalSpent: -1 } }
+])
+```
+
+
 ### Основные этапы (```stages```) с примерами на коллекции ```users```
 
 #### 1. ```$match``` — фильтрация (как ```WHERE``` в SQL)
