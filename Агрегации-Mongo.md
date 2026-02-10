@@ -27,7 +27,7 @@ db.collection.aggregate([
 
 ### Основные этапы (```stages```) с примерами на коллекции ```users```
 
-1. ```$match``` — фильтрация (как ```WHERE``` в SQL)
+#### 1. ```$match``` — фильтрация (как ```WHERE``` в SQL)
 
 ```js
 // Активные пользователи из России
@@ -36,7 +36,7 @@ db.users.aggregate([
 ])
 ```
 
-2. ```$group``` — группировка (как ```GROUP BY```)
+#### 2. ```$group``` — группировка (как ```GROUP BY```)
 
 ```js
 db.users.aggregate([
