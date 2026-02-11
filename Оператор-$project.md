@@ -210,15 +210,6 @@ db.users.aggregate([
 
 
  
-Оператор | Версия | Описание | Пример
--- | -- | -- | --
-```$replaceOne``` | 4.4+ | Замена первого вхождения | ```{ $replaceOne: { input: "$text", find: "old", replacement: "new" } }```
-```$replaceAll``` | 4.4+ | Замена всех вхождений | ```{ $replaceAll: { input: "$text", find: " ", replacement: "_" } }```
-```$regexFind``` | 4.2+ | Поиск по регулярному выражению | ```{ $regexFind: { input: "$email", regex: "@[a-z]+\\.com$" } }```
-```$regexFindAll``` | 4.2+ | Все совпадения по регулярке | ```{ matches: { $regexFindAll: { input: "$text", regex: "\\d+" } } }```
-```$regexMatch``` | 4.2+ | Проверка соответствия регулярке | ```{ isValidEmail: { $regexMatch: { input: "$email", regex: "^[^@]+@[^@]+\\.[^@]+$" } } }```
-
- 
 
 3️⃣ Поиск и замена
 
@@ -230,3 +221,29 @@ db.users.aggregate([
 ```$regexFindAll``` |  Все совпадения по регулярке | ```{ matches: { $regexFindAll: { input: "$text", regex: "\\d+" } } }```
 ```$regexMatch``` |  Проверка соответствия регулярке | ```{ isValidEmail: { $regexMatch: { input: "$email", regex: "^[^@]+@[^@]+\\.[^@]+$" } } }```
 
+```js
+// Замена первого вхождения
+[
+  {$match: {status: "active"} },
+  {$project: {
+    _id: 0, 
+    lastName: 1, 
+    email: "$email",
+    modified: {
+      $replaceOne: {
+        input: "$email", // поле по которому ищется
+        find: "@",       // что заменяем
+        replacement: "[]"  // на что заменяем
+      }
+    }
+  }} 
+]
+```
+
+```
+{
+  "lastName": "Соколов",
+  "email": "m.sokolov88@example.com",
+  "modified": "m.sokolov88[]example.com"
+}
+```
