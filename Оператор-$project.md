@@ -221,7 +221,8 @@ db.users.aggregate([
  
 
 3️⃣ Поиск и замена
-Оператор | Версия | Описание | Пример
+
+Оператор |  Описание | Пример
 -- |  -- | --
 ```$replaceOne``` | Замена первого вхождения | ```{ $replaceOne: { input: "$text", find: "old", replacement: "new" } }```
 ```$replaceAll``` |  Замена всех вхождений | ```{ $replaceAll: { input: "$text", find: " ", replacement: "_" } }```
