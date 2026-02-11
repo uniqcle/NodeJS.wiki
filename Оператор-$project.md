@@ -105,3 +105,43 @@ db.users.aggregate([
   }
 ]
 ```
+
+<details>
+<summary> Финансовые расчёты (с точностью до копеек) </summary> 
+
+```js
+db.transactions.aggregate([
+  { $project: {
+      _id: 0,
+      amount: 1,
+      // Точное умножение с округлением до 2 знаков
+      fee: {
+        $round: [
+          { $multiply: ["$amount", 0.025] }, // 2.5% комиссия
+          2
+        ]
+      },
+      // Итог с комиссией
+      total: {
+        $round: [
+          { $add: ["$amount", { $multiply: ["$amount", 0.025] }] },
+          2
+        ]
+      },
+      // Форматирование для отображения: 1234.56 → "1 234.56 ₽"
+      displayAmount: {
+        $concat: [
+          { $toString: { $floor: { $divide: ["$amount", 1000] } } },
+          " ",
+          { $toString: { $mod: ["$amount", 1000"] } },
+          ".",
+          { $toString: { $mod: [{ $multiply: ["$amount", 100] }, 100] } },
+          " ₽"
+        ]
+      }
+  }}
+])
+```
+
+</details>
+
