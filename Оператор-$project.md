@@ -73,3 +73,13 @@ db.users.aggregate([
 ```$sin, $cos, $tan``` | Тригонометрические функции (в радианах) | ```{ $sin: [{ $divide: [Math.PI, 2] }] } → 1```
 
 
+ 4️⃣ Преобразование типов (числа ↔ строки) 
+
+Оператор | Описание | Пример
+-- | -- | --
+```$toDouble``` | Строка/целое → double | ```{ $toDouble: "$priceString" }```
+```$toInt``` | Число/строка → 32-bit int | ```{ $toInt: "$quantity" }```
+```$toLong``` | Число/строка → 64-bit long | ```{ $toLong: "$bigNumber" }```
+```$toDecimal``` | Точное десятичное число | ```{ $toDecimal: "$amount" }```
+```$toString``` | Число → строка | ```{ $toString: "$userId" }```
+ 
