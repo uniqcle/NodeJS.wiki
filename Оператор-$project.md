@@ -219,3 +219,13 @@ db.users.aggregate([
 ```$regexMatch``` | 4.2+ | Проверка соответствия регулярке | ```{ isValidEmail: { $regexMatch: { input: "$email", regex: "^[^@]+@[^@]+\\.[^@]+$" } } }```
 
  
+
+3️⃣ Поиск и замена
+Оператор | Версия | Описание | Пример
+-- |  -- | --
+```$replaceOne``` | Замена первого вхождения | ```{ $replaceOne: { input: "$text", find: "old", replacement: "new" } }```
+```$replaceAll``` |  Замена всех вхождений | ```{ $replaceAll: { input: "$text", find: " ", replacement: "_" } }```
+```$regexFind``` | Поиск по регулярному выражению | ```{ $regexFind: { input: "$email", regex: "@[a-z]+\\.com$" } }```
+```$regexFindAll``` |  Все совпадения по регулярке | ```{ matches: { $regexFindAll: { input: "$text", regex: "\\d+" } } }```
+```$regexMatch``` |  Проверка соответствия регулярке | ```{ isValidEmail: { $regexMatch: { input: "$email", regex: "^[^@]+@[^@]+\\.[^@]+$" } } }```
+
