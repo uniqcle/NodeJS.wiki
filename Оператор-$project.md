@@ -165,4 +165,10 @@ db.transactions.aggregate([
 ```$indexOfBytes``` / ```$indexOfCP``` | Позиция подстроки | ```{ $indexOfCP: ["$text", "искомое"] }``` | ```{ $indexOfCP: ["MongoDB", "DB"] } → 4```
 
  
-
+```js
+ $substrCP: [
+          "$email",
+          { $add: [{ $indexOfCP: ["$email", "@"] }, 1] },
+          { $subtract: [{ $strLenCP: "$email" }, { $indexOfCP: ["$email", "@"] }] }
+        ]
+```
