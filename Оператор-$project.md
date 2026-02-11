@@ -12,7 +12,7 @@
 ```$subtract``` | Вычитание | ```{ $subtract: [a, b]``` } | ```{ discount: { $subtract: ["$originalPrice", "$salePrice"] } }```
 ```$multiply``` | Умножение | ```{ $multiply: [a, b, ...] }``` | ```{ totalPrice: { $multiply: ["$quantity", "$unitPrice"] } }```
 ```$divide``` | Деление | ```{ $divide: [a, b] }``` | ```{ avg: { $divide: ["$total", "$count"] } }```
-```$mod``` | Остаток от деления | ```{ $mod: [a, b] } | { remainder: { $mod: ["$amount", 100] } }```
+```$mod``` | Остаток от деления | ```{ $mod: [a, b] }``` | ```{ remainder: { $mod: ["$amount", 100] } }```
 ```$pow``` | Возведение в степень | ```{ $pow: [base, exponent] } | { square: { $pow: ["$value", 2] } }```
 
  
