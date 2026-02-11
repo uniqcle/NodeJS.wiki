@@ -166,9 +166,23 @@ db.transactions.aggregate([
 
  
 ```js
- $substrCP: [
+[
+  {$match: {status: "active"} },
+  {$project: {
+    _id: 0,
+    email: 1,
+    // Извлечение логина до @
+    username: {
+      $substrCP: ["$email", 0, {$indexOfCP: ["$email", "@"]}]
+    }, 
+    // Домен после @
+    domain: {
+       $substrCP: [
           "$email",
           { $add: [{ $indexOfCP: ["$email", "@"] }, 1] },
           { $subtract: [{ $strLenCP: "$email" }, { $indexOfCP: ["$email", "@"] }] }
         ]
+    }
+  }   
+  }]
 ```
