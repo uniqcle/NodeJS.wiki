@@ -32,3 +32,23 @@ db.users.aggregate([
 ])
 ```
 
+2️⃣ Округление и работа с дробной частью
+
+```js
+db.users.aggregate([
+  {$match: {status: "active"} },
+  {$project: 
+  	{
+      balance: { $ceil: { $add: ["$balance", 2]}}, 
+      age: { $multiply: [1, 234234]}, 
+      orders_1: { $divide: [ "$ordersCount", 2]  }
+      }
+  }, 
+  {
+    $project: {
+      orders: {$round: ["$orders_1", 2]}
+    }
+  }
+])
+```
+
