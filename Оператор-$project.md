@@ -17,18 +17,18 @@
 
  ```js
 db.users.aggregate([
-...   {$match: {status: "active"} },
-...   {$project:
-...     {
-...       lastName: 1,
-...       firstName: 1,
-...       email: 1,
-...       age: 1,
-...       balance: { $add: ["$balance", 2]},
-...       age: {$multiply: [1, 234234]},
-...       orders: {$divide: [1000, "$ordersCount"]}
-...     }
-...   }
-... ])
+  {$match: {status: "active"} },
+  {$project: 
+  	{
+      lastName: 1, 
+      firstName: 1, 
+      email: 1, 
+      age: 1,
+      balance: { $add: ["$balance", 2]}, 
+      age: {$multiply: [1, 234234]}, 
+      orders: {$divide: [1000, "$ordersCount"]}
+    } 
+  }
+])
 ```
 
