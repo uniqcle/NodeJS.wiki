@@ -186,3 +186,36 @@ db.transactions.aggregate([
   }   
   }]
 ```
+
+2️⃣ Работа с регистром
+
+ 
+Оператор | Описание | Пример
+-- | -- | --
+```$toLower``` | Приведение к нижнему регистру | ```{ $toLower: "$name" } → "иван"```
+```$toUpper``` | Приведение к верхнему регистру | ```{ $toUpper: "$code" } → "ABC123"```
+
+ 
+```js
+// Поиск пользователей по имени без учёта регистра
+db.users.aggregate([
+  { $project: {
+      _id: 0,
+      name: 1,
+      normalized: { $toLower: "$name" } // "Иван" → "иван"
+  }},
+  { $match: { normalized: "иван" } }
+])
+```
+
+
+ 
+Оператор | Версия | Описание | Пример
+-- | -- | -- | --
+```$replaceOne``` | 4.4+ | Замена первого вхождения | ```{ $replaceOne: { input: "$text", find: "old", replacement: "new" } }```
+```$replaceAll``` | 4.4+ | Замена всех вхождений | ```{ $replaceAll: { input: "$text", find: " ", replacement: "_" } }```
+```$regexFind``` | 4.2+ | Поиск по регулярному выражению | ```{ $regexFind: { input: "$email", regex: "@[a-z]+\\.com$" } }```
+```$regexFindAll``` | 4.2+ | Все совпадения по регулярке | ```{ matches: { $regexFindAll: { input: "$text", regex: "\\d+" } } }```
+```$regexMatch``` | 4.2+ | Проверка соответствия регулярке | ```{ isValidEmail: { $regexMatch: { input: "$email", regex: "^[^@]+@[^@]+\\.[^@]+$" } } }```
+
+ 
