@@ -393,4 +393,10 @@ db.users.aggregate([
 
 3️⃣ Арифметика с датами
 
-  
+ 
+Оператор | Описание | Пример
+-- | -- | --
+```$dateAdd``` | Добавление интервала | ```{ $dateAdd: { startDate: "$createdAt", unit: "hour", amount: 2 } }```
+```$dateSubtract``` | Вычитание интервала | ```{ $dateSubtract: { startDate: "$createdAt", unit: "day", amount: 1 } }```
+```$dateDiff``` | Разница между датами | ```{ $dateDiff: { startDate: "$start", endDate: "$end", unit: "hour" } }```
+
