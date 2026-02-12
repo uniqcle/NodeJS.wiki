@@ -400,3 +400,84 @@ db.users.aggregate([
 ```$dateSubtract``` | Вычитание интервала | ```{ $dateSubtract: { startDate: "$createdAt", unit: "day", amount: 1 } }```
 ```$dateDiff``` | Разница между датами | ```{ $dateDiff: { startDate: "$start", endDate: "$end", unit: "hour" } }```
 
+**Поддерживаемые единицы (unit):**
+
+```year```, ```quarter```, ```week```, ```day```, ```hour```, ```minute```, ```second```, ```millisecond```
+
+```js
+db.users.aggregate([
+  {$project: {
+    _id: 0, 
+    lastName: 1, 
+
+    // Добавление 30 дней к дате начала
+    expireDate: {
+      $dateAdd: {
+				startDate: "$registeredAt",
+        unit: "day",
+        amount: 30
+      }
+    }, 
+
+     // Разница в часах между событиями
+    durationHours: {
+      $dateDiff: {
+        startDate: "$registeredAt",
+        endDate: "$lastLogin",
+        unit: "hour"
+      }
+    }, 
+
+    
+    // Оставшиеся дни до окончания подписки
+    daysRemaining: {
+      $dateDiff: {
+        startDate: "$$NOW", // системное время сервера
+        endDate: "$lastLogin",
+        unit: "day"
+      }
+    }, 
+
+
+		 // Статус подписки
+      status: {
+        $cond: [
+          { $lt: ["$daysRemaining", 0] },
+          "expired",
+          { $cond: [{ $lt: ["$daysRemaining", 7] }, "expiring", "active"] }
+        ]
+      }
+    
+  }
+  }
+])
+```
+
+4️⃣ Сборка дат из компонентов (```$dateFromParts```)
+
+```js
+// Создание даты из полей документа
+{
+  fullDate: {
+    $dateFromParts: {
+      year: "$year",
+      month: "$month",
+      day: "$day",
+      hour: { $ifNull: ["$hour", 0] },
+      minute: { $ifNull: ["$minute", 0] }
+    }
+  }
+}
+```
+
+5️⃣ Преобразование типов
+
+ 
+Направление | Оператор | Версия | Пример
+-- | -- | -- | --
+Строка → Дата | ```$dateFromString``` | 3.6+ | ```{ $dateFromString: { dateString: "$dateStr", format: "%Y-%m-%d" } }```
+Число (мс) → Дата | ```$toDate``` | 4.0+ | ```{ $toDate: "$timestampMs" }```
+Дата → Строка | ```$dateToString``` | 3.6+ | ```{ $dateToString: { date: "$date", format: "%Y-%m-%d" } }```
+Дата → Число (мс) | ```$toLong``` | 4.0+ | ```{ $toLong: "$date" }```
+
+ 
