@@ -25,7 +25,11 @@
   - [Обновление (```updateOne```, ```updateMany```)](https://github.com/uniqcle/NodeJS/wiki/Обновление-документов-(updateOne,-updateMany))
   - [Удаление (```deleteOne```, ```deleteMany```)](https://github.com/uniqcle/NodeJS/wiki/Удаление-документов-(deleteOne,-deleteMany))
   - [Индексы](https://github.com/uniqcle/NodeJS/wiki/Индексы-Mongo) 
-  - [Агрегации](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo) [```match```](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo#1-match--фильтрация-как-where-в-sql), [```group```](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo#2-group--группировка-как-group-by), [```project```](https://github.com/uniqcle/NodeJS/wiki/Оператор-$project)
+  - [Агрегации](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo) 
+     * [```match```](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo#1-match--фильтрация-как-where-в-sql), 
+     * [```group```](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo#2-group--группировка-как-group-by), 
+     * [```project```](https://github.com/uniqcle/NodeJS/wiki/Оператор-$project)
+     * [логич. и условные операторы]() 
 
 </details> 
 
