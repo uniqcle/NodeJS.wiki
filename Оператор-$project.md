@@ -289,3 +289,17 @@ db.users.aggregate([
   }
 ])
 ```
+```
+{
+  "year": 2024,
+  "month": 1,
+  "dayOfMonth": 15,
+  "dayOfWeek": 2,
+  "dayOfYear": 15,
+  "hour": 8,
+  "minute": 30,
+  "second": 0,
+  "ms": 0,
+  "isDayOfWeek": 1
+}
+```
