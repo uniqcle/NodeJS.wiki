@@ -28,8 +28,10 @@
   - [Индексы](https://github.com/uniqcle/NodeJS/wiki/Индексы-Mongo) 
   - [Стадии агрегации](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo)  
     * [```match```](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo#1-match--фильтрация-как-where-в-sql), 
-    * [```group```](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo#2-group--группировка-как-group-by),
     * [```project```](https://github.com/uniqcle/NodeJS/wiki/Оператор-$project)
+    * [```group```](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo#2-group--группировка-как-group-by)
+    * [```unwind```]()
+    * [```$sort```, ```$limit```, ```$skip```]()
   - [Операторы агрегации]() 
     * [арифметические]() ```$add```, ```$subtract```, ```$multiply```, ```$divide```, ```$ceil```, ```$floor```, ```$round``` 
     * [строковые](), 
