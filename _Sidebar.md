@@ -31,7 +31,7 @@
     * [```group```](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo#2-group--группировка-как-group-by),
     * [```project```](https://github.com/uniqcle/NodeJS/wiki/Оператор-$project)
   - [Операторы агрегации]() 
-    * [арифметические](), 
+    * [арифметические]() ```$add```, ```$subtract```, ```$multiply```, ```$divide```, ```$ceil```, ```$floor```, ```$round``` 
     * [строковые](), 
     * [дата]()
     * [массивы]()
