@@ -37,6 +37,49 @@ db.users.updateOne(
   }
 )
 // Результат: { acknowledged: true, matchedCount: 1, modifiedCount: 1 }
+
+// Обновить один документ
+db.users.updateOne(
+  { name: "Иван" },
+  { $set: { age: 31, status: "активен" } }
+)
+
+// Обновить несколько документов
+db.users.updateMany(
+  { age: { $lt: 30 } },
+  { $set: { status: "молодой" } }
+)
+
+// Заменить весь документ
+db.users.replaceOne(
+  { name: "Иван" },
+  { name: "Иван Петров", age: 31, email: "ivan@example.com" }
+)
+
+// Инкремент числового поля
+db.users.updateOne(
+  { name: "Иван" },
+  { $inc: { age: 1 } }
+)
+
+// Добавить элемент в массив
+db.users.updateOne(
+  { name: "Иван" },
+  { $push: { hobbies: "футбол" } }
+)
+
+// Удалить элемент из массива
+db.users.updateOne(
+  { name: "Иван" },
+  { $pull: { hobbies: "футбол" } }
+)
+
+// Upsert (создать если не существует)
+db.users.updateOne(
+  { name: "Новый пользователь" },
+  { $set: { age: 25 } },
+  { upsert: true }
+)
 ```
 
 Увеличить баланс на 500 и добавить интерес
