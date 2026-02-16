@@ -52,3 +52,23 @@
   }
 }
 ```
+
+```js
+// Операторы для массивов
+db.users.aggregate([
+  { $project: {
+      name: 1,
+      hobbies: 1,
+      hobbyCount: { $size: "$hobbies" },
+      firstHobby: { $arrayElemAt: ["$hobbies", 0] },
+      lastHobby: { $arrayElemAt: ["$hobbies", -1] },
+      hasReading: { $in: ["чтение", "$hobbies"] },
+      allHobbies: { $reduce: {
+        input: "$hobbies",
+        initialValue: "",
+        in: { $concat: ["$$value", { $cond: [{ $eq: ["$$value", ""] }, "", ", "] }, "$$this"] }
+      }}
+    }
+  }
+])
+```
