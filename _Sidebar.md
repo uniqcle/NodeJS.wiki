@@ -27,7 +27,7 @@
      * [Удаление (```deleteOne```, ```deleteMany```)](https://github.com/uniqcle/NodeJS/wiki/Удаление-документов-(deleteOne,-deleteMany))
   - [Индексы](https://github.com/uniqcle/NodeJS/wiki/Индексы-Mongo) 
   - [Стадии агрегации](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo)  
-    * [```match```](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo#1-match--фильтрация-как-where-в-sql), 
+    * [```match```](https://github.com/uniqcle/NodeJS/wiki/Оператор-$match-в-Mongo), 
     * [```project```](https://github.com/uniqcle/NodeJS/wiki/Оператор-$project)
     * [```group```](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo#2-group--группировка-как-group-by)
     * [```unwind```]()
