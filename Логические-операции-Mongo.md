@@ -52,6 +52,33 @@ db.users.aggregate([
 { "fullName": "Елена Громова", "ageGroup": "взрослый" }
 ```
 
+еще вариант 
+
+```js
+// Логические операторы
+db.users.aggregate([
+  { $project: {
+      name: 1,
+      age: 1,
+      isAdult: { $gte: ["$age", 18] },
+      ageCategory: {
+        $cond: {
+          if: { $lt: ["$age", 18] },
+          then: "ребенок",
+          else: {
+            $cond: {
+              if: { $lt: ["$age", 65] },
+              then: "взрослый",
+              else: "пенсионер"
+            }
+          }
+        }
+      }
+    }
+  }
+])
+```
+
 2. Условный подсчёт в ```$group```
 
 ```js
@@ -80,6 +107,33 @@ db.users.aggregate([
   "activeCount": 8,
   "premiumCount": 3
 }
+```
+
+Операторы с ```find```
+
+```js
+// Активные пользователи из России ИЛИ Казахстана
+db.users.find({
+  status: "active",
+  $or: [
+    { country: "Россия" },
+    { country: "Казахстан" }
+  ]
+})
+
+// Не забаненные и не удалённые
+db.users.find({
+  $nor: [
+    { status: "banned" },
+    { status: "deleted" }
+  ]
+})
+
+// Возраст НЕ в диапазоне 20-30
+db.users.find({ age: { $not: { $gte: 20, $lte: 30 } } })
+
+db.users.find({ $and: [{ age: {$gt: 20} }, { email: {$exists: false} }] })
+db.users.find({ $or: [{ age: {$gt: 20} }, { email: {$exists: false} }] })
 ```
 
 Пример ```$switch``` для возраста:
