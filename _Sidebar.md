@@ -36,7 +36,7 @@
     * [арифметические](https://github.com/uniqcle/NodeJS/wiki/Арифметические-операции-Mongo) ```$add```, ```$subtract```, ```$multiply```, ```$divide```, ```$ceil```, ```$floor```, ```$round``` 
     * [строковые](https://github.com/uniqcle/NodeJS/wiki/Операции-со-строками-Mongo) 
     * [дата](https://github.com/uniqcle/NodeJS/wiki/Операции-над-датами-Mongo)
-    * массивы
+    * [массивы](https://github.com/uniqcle/NodeJS/wiki/Операции-над-массивами-Mongo)
     * сравнения
     * логические ```$and```, ```$or```, ```$not```, ```$nor```, ```$cond```, ```$switch```, ```$ifNull```
     * [преобразование типов](https://github.com/uniqcle/NodeJS/wiki/Преобразование-типов-Mongo)
