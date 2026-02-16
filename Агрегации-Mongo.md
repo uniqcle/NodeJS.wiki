@@ -33,157 +33,111 @@ db.collection.aggregate([
 
 Пример комплексного конвейера
 
-```js
+// Базовый пример агрегации
 db.orders.aggregate([
-  // 1. Фильтрация за последний месяц
-  { $match: { 
-      createdAt: { 
-        $gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) 
-      } 
-  }},
-  
-  // 2. Группировка по пользователю
-  { $group: {
-      _id: "$userId",
-      totalSpent: { $sum: "$amount" },
-      orderCount: { $sum: 1 },
-      lastOrder: { $max: "$createdAt" }
-  }},
-  
-  // 3. Трансформация результата
-  { $project: {
-      _id: 0,
-      userId: "$_id",
-      totalSpent: 1,
-      avgOrder: { $divide: ["$totalSpent", "$orderCount"] },
-      status: {
-        $cond: [
-          { $gte: ["$totalSpent", 10000] },
-          "VIP",
-          { $cond: [{ $gte: ["$totalSpent", 1000] }, "Regular", "New"] }
-        ]
-      },
-      lastOrderDate: { 
-        $dateToString: { 
-          format: "%Y-%m-%d", 
-          date: "$lastOrder" 
-        } 
-      }
-  }},
-  
-  // 4. Сортировка по потраченной сумме
-  { $sort: { totalSpent: -1 } }
+  { $match: { status: "completed" } },
+  { $group: { _id: "$customer", totalAmount: { $sum: "$amount" } } },
+  { $sort: { totalAmount: -1 } }
 ])
-```
 
-
-### Основные этапы (```stages```) с примерами на коллекции ```users```
-
-#### 1. ```$match``` — фильтрация (как ```WHERE``` в SQL)
-
-```js
-// Активные пользователи из России
+// $match - фильтрация документов (как find)
 db.users.aggregate([
-  { $match: { status: "active", country: "Россия" } }
+  { $match: { age: { $gt: 25 } } }
 ])
-```
 
-#### 2. ```$group``` — группировка (как ```GROUP BY```)
-
-```js
+// $project - выбор полей (как проекция в find)
 db.users.aggregate([
-  { 
-    $group: { 
-      _id: "$country",       // Ключ группировки
-      count: { $sum: 1 },    // Счётчик документов в группе
-      avgAge: { $avg: "$age" } // Средний возраст
+  { $project: { name: 1, email: 1, _id: 0 } }
+])
+
+// $group - группировка документов
+db.orders.aggregate([
+  { $group: { 
+      _id: "$customer", 
+      count: { $sum: 1 },
+      totalAmount: { $sum: "$amount" },
+      avgAmount: { $avg: "$amount" },
+      minAmount: { $min: "$amount" },
+      maxAmount: { $max: "$amount" }
     } 
   }
 ])
-```
 
-<details> 
-<summary> Что происходит «под капотом» </summary> 
-
-**1. Группировка по ```_id```: ```"$country"```**
-
-MongoDB проходит по всем документам коллекции users и объединяет их в группы, где значение поля country совпадает.
-
-→ _id в результате — это значение поля country из исходных документов.
-
-→ Если документ не содержит поля country, он попадёт в группу с _id: null.
-
-
-**2. Аккумулятор ```$sum: 1```**
-
-Для каждой группы увеличивает счётчик на 1 за каждый документ.
-
-→ Эквивалент ```COUNT(*)``` в SQL.
-
-→ Если нужно суммировать числовое поле (например, salary), пишут: ```{ $sum: "$salary" }```.
-
-
-**3. Аккумулятор ```$avg: "$age"```**
-
-Вычисляет среднее арифметическое значений поля ```age``` только для документов, где это поле существует и является числом.
-
-→ Документы без ```age``` или с некорректным типом (строка, ```null```) игнорируются.
-
-→ Если в группе нет валидных значений ```age``` — результат будет ```null```.
-
-
-**Пример обработки данных**
-
-```js
-{ name: "Анна", country: "Россия", age: 30 }
-{ name: "Борис", country: "Россия", age: 39 }
-{ name: "Виктор", country: "Казахстан", age: 24 }
-{ name: "Галина", country: "Россия" } // Нет поля age
-{ name: "Дмитрий" } // Нет country и age
-```
-
-Результат агрегации:
-
-```js
-{ "_id": "Россия", "count": 3, "avgAge": 34.5 }    // (30 + 39) / 2 = 34.5 (Галина игнорируется в avg)
-{ "_id": "Казахстан", "count": 1, "avgAge": 24 }
-{ "_id": null, "count": 1, "avgAge": null }        // Дмитрий: нет country → группа null
-```
-
-</details>
-
-
-_**Ключевые особенности $group**_
- 
-**Типы аккумуляторов** : ```$sum```, ```$avg```, ```$min```, ```$max```, ```$first```, ```$last```, ```$push```, ```$addToSet``` и др.
-
-**Порядок этапов** : ```$group``` часто комбинируют с ```$match``` (фильтрация до группировки), ```$sort``` (сортировка результата), ```$project``` (форматирование вывода).
-
-**Производительность** : Группировка требует памяти. Для больших данных используйте индексы на полях группировки или ограничивайте выборку через ```$match``` до ```$group```.
-
-
-<details>
-<summary> Пример расширенного использования </summary>
-
-```js
+// $sort - сортировка
 db.users.aggregate([
-  { $match: { age: { $gte: 18 } } }, // Фильтрация до группировки (оптимизация!)
-  { 
-    $group: { 
-      _id: { country: "$country", city: "$city" }, // Мульти-группировка
-      users: { $push: "$name" },   // Собирает имена в массив
-      minAge: { $min: "$age" },
-      totalAge: { $sum: "$age" }
+  { $sort: { age: -1, name: 1 } }
+])
+
+// $limit - ограничение количества
+db.users.aggregate([
+  { $limit: 10 }
+])
+
+// $skip - пропуск документов
+db.users.aggregate([
+  { $skip: 10 }
+])
+
+// $unwind - развертывание массива
+db.users.aggregate([
+  { $unwind: "$hobbies" }
+])
+
+// $lookup - объединение коллекций (JOIN)
+db.orders.aggregate([
+  { $lookup: {
+      from: "users",
+      localField: "userId",
+      foreignField: "_id",
+      as: "userDetails"
+    }
+  }
+])
+
+// $addFields - добавление новых полей
+db.users.aggregate([
+  { $addFields: { 
+      fullName: { $concat: ["$firstName", " ", "$lastName"] },
+      isAdult: { $gte: ["$age", 18] }
     } 
-  },
-  { $sort: { "totalAge": -1 } } // Сортировка по убыванию
+  }
+])
+
+// $count - подсчет документов
+db.users.aggregate([
+  { $match: { age: { $gt: 30 } } },
+  { $count: "adultsCount" }
+])
+
+// $facet - параллельные агрегации
+db.users.aggregate([
+  { $facet: {
+      "byAge": [
+        { $group: { _id: "$age", count: { $sum: 1 } } }
+      ],
+      "byCity": [
+        { $group: { _id: "$city", count: { $sum: 1 } } }
+      ]
+    }
+  }
+])
+
+// $out - сохранение результата в новую коллекцию
+db.orders.aggregate([
+  { $group: { _id: "$customer", total: { $sum: "$amount" } } },
+  { $out: "customerTotals" }
+])
+
+// $merge - слияние результата с существующей коллекцией
+db.orders.aggregate([
+  { $group: { _id: "$customer", total: { $sum: "$amount" } } },
+  { $merge: {
+      into: "customerStats",
+      on: "_id",
+      whenMatched: "merge",
+      whenNotMatched: "insert"
+    }
+  }
 ])
 ```
-
-```_id``` в результате ```$group``` — не оригинальный ```_id``` документа, а значение ключа группировки.
-
-</details>
-
-
-
 
