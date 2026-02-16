@@ -38,7 +38,7 @@
     * [дата](https://github.com/uniqcle/NodeJS/wiki/Операции-над-датами-Mongo)
     * [массивы](https://github.com/uniqcle/NodeJS/wiki/Операции-над-массивами-Mongo)
     * сравнения
-    * логические ```$and```, ```$or```, ```$not```, ```$nor```, ```$cond```, ```$switch```, ```$ifNull```
+    * [логические](https://github.com/uniqcle/NodeJS/wiki/Логические-операции-Mongo) ```$cond```, ```$switch```, ```$ifNull```, ```$and```, ```$or```, ```$not```, ```$nor``` 
     * [преобразование типов](https://github.com/uniqcle/NodeJS/wiki/Преобразование-типов-Mongo)
 
 </details> 
