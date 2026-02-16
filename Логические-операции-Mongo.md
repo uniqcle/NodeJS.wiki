@@ -148,3 +148,15 @@ db.users.find({ $or: [{ age: {$gt: 20} }, { email: {$exists: false} }] })
 Множественные ветки (>3) | ❌ Сложно поддерживать | ✅ Рекомендуется
 Дефолтное значение | Обязательно в else | Явно указано в default
  
+```js
+ageCategory: {
+  $switch: {
+    branches: [
+      { case: { $lt: ["$age", 18] }, then: "подросток" },
+      { case: { $lt: ["$age", 35] }, then: "молодой" },
+      { case: { $lt: ["$age", 50] }, then: "средний" }
+    ],
+    default: "старший"
+  }
+}
+```
