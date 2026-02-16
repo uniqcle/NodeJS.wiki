@@ -32,7 +32,7 @@
     * [```group```](https://github.com/uniqcle/NodeJS/wiki/Агрегации-Mongo#2-group--группировка-как-group-by)
     * [```unwind```]()
     * [```$sort```, ```$limit```, ```$skip```]()
-  - [Операторы агрегации]() 
+  - Операторы агрегации 
     * [арифметические]() ```$add```, ```$subtract```, ```$multiply```, ```$divide```, ```$ceil```, ```$floor```, ```$round``` 
     * [строковые](), 
     * [дата]()
