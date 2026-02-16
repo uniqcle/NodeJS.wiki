@@ -19,3 +19,52 @@
 Сравнение (число) | — | ```{ $cmp: ["$a", "$b"] }``` | -1, 0, 1
 Сравнение строк (без регистра) | — | ```{ $strcasecmp: ["$a", "$b"] }``` | -1, 0, 1
  
+
+**✅ В запросах (простой синтаксис)**
+
+```js
+// Найти пользователей 18+
+db.users.find({ age: { $gte: 18 } })
+
+// Статус в списке
+db.users.find({ status: { $in: ["active", "verified"] } })
+
+// Дата регистрации после 2024-01-01
+db.users.find({ registeredAt: { $gt: new Date("2024-01-01") } })
+```
+
+**✅ В агрегации (выражения)**
+
+```js
+db.users.aggregate([
+  { $project: {
+      _id: 0,
+      name: 1,
+      
+      // Булевы флаги
+      isAdult: { $gte: ["$age", 18] },
+      isActive: { $eq: ["$status", "active"] },
+      
+      // Сравнение двух полей
+      balancePositive: { $gt: ["$balance", 0] },
+      
+      // Сравнение с использованием $cond
+      ageGroup: {
+        $cond: [
+          { $lt: ["$age", 18] }, "child",
+          { $cond: [
+            { $lt: ["$age", 65] }, "adult", "senior"
+          ]}
+        ]
+      },
+      
+      // Сравнение строк без учёта регистра
+      isRussia: { 
+        $eq: [
+          { $toLower: "$country" }, 
+          "россия" 
+        ] 
+      }
+  }}
+])
+```
