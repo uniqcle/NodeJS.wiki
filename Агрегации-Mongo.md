@@ -33,6 +33,7 @@ db.collection.aggregate([
 
 Пример комплексного конвейера
 
+```js
 // Базовый пример агрегации
 db.orders.aggregate([
   { $match: { status: "completed" } },
