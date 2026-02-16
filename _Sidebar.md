@@ -35,7 +35,7 @@
   - Операторы агрегации 
     * [арифметические](https://github.com/uniqcle/NodeJS/wiki/Арифметические-операции-Mongo) ```$add```, ```$subtract```, ```$multiply```, ```$divide```, ```$ceil```, ```$floor```, ```$round``` 
     * [строковые](https://github.com/uniqcle/NodeJS/wiki/Операции-со-строками-Mongo) 
-    * [дата]()
+    * [дата](https://github.com/uniqcle/NodeJS/wiki/Операции-над-датами-Mongo)
     * [массивы]()
     * [сравнения]()
     * [логические]() ```$and```, ```$or```, ```$not```, ```$nor```, ```$cond```, ```$switch```, ```$ifNull```
