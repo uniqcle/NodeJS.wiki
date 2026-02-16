@@ -36,3 +36,19 @@
 ```$first``` / ```$last``` |  Первый/последний элемент | ```{ latest: { $last: "$events" } }```
 
  
+```js
+{
+  activeItems: {
+    $filter: {
+      input: "$orders.items",
+      as: "item",
+      cond: {
+        $and: [
+          { $eq: ["$$item.status", "active"] },
+          { $gte: ["$$item.quantity", 1] }
+        ]
+      }
+    }
+  }
+}
+```
